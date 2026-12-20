@@ -1,0 +1,2052 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORTNITE — Всё о легендарной игре</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+  
+  body {
+    background: linear-gradient(135deg, #0a0e27 0%, #1a1a4e 50%, #2d1b69 100%);
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10, 14, 39, 0.85);
+    backdrop-filter: blur(10px);
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #8b5cf6;
+    box-shadow: 0 4px 20px rgba(139, 92, 246, 0.3);
+  }
+  
+  .logo {
+    font-size: 28px;
+    font-weight: 900;
+    background: linear-gradient(90deg, #8b5cf6, #06b6d4, #f59e0b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 2px;
+  }
+  
+  nav a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 600;
+    transition: color 0.3s;
+    position: relative;
+    font-size: 14px;
+  }
+  nav a:hover { color: #06b6d4; }
+  nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px; left: 0;
+    width: 0; height: 2px;
+    background: #06b6d4;
+    transition: width 0.3s;
+  }
+  nav a:hover::after { width: 100%; }
+  
+  .hero {
+    text-align: center;
+    padding: 100px 20px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(139,92,246,0.3), transparent 70%);
+    transform: translate(-50%, -50%);
+    animation: pulse 4s ease-in-out infinite;
+    z-index: -1;
+  }
+  
+  @keyframes pulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+    50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.8; }
+  }
+  
+  .hero h1 {
+    font-size: 72px;
+    font-weight: 900;
+    margin-bottom: 20px;
+    background: linear-gradient(90deg, #8b5cf6, #06b6d4, #f59e0b, #ef4444);
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradient 3s linear infinite;
+    letter-spacing: 4px;
+  }
+  
+  @keyframes gradient { to { background-position: 300% center; } }
+  
+  .hero p {
+    font-size: 20px;
+    color: #cbd5e1;
+    max-width: 700px;
+    margin: 0 auto 30px;
+    line-height: 1.6;
+  }
+  
+  .btn {
+    display: inline-block;
+    padding: 15px 40px;
+    background: linear-gradient(90deg, #8b5cf6, #06b6d4);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 10px 30px rgba(139, 92, 246, 0.5);
+  }
+  .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(6, 182, 212, 0.6);
+  }
+  
+  section {
+    padding: 60px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .section-title {
+    font-size: 42px;
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+    display: inline-block;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .section-title::after {
+    content: '';
+    display: block;
+    width: 80px; height: 4px;
+    background: linear-gradient(90deg, #8b5cf6, #06b6d4);
+    margin: 15px auto 0;
+    border-radius: 2px;
+  }
+  
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    align-items: start;
+  }
+  
+  .card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(139, 92, 246, 0.3);
+    border-radius: 20px;
+    padding: 30px 25px;
+    transition: border-color 0.4s, box-shadow 0.4s, background 0.4s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .card:hover {
+    border-color: #06b6d4;
+    box-shadow: 0 15px 35px rgba(6, 182, 212, 0.35);
+  }
+  
+  .card.expanded {
+    border-color: #f59e0b;
+    box-shadow: 0 15px 40px rgba(245, 158, 11, 0.4);
+    background: rgba(255, 255, 255, 0.07);
+  }
+  
+  .card-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+    transition: transform 0.3s;
+  }
+  .card:hover .card-icon { transform: scale(1.15) rotate(-5deg); }
+  
+  .card h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+    color: #06b6d4;
+  }
+  
+  .card p {
+    color: #cbd5e1;
+    line-height: 1.5;
+  }
+  
+  .card-details {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.7s ease, margin-top 0.4s, padding-top 0.4s, opacity 0.4s;
+    opacity: 0;
+  }
+  
+  .card.expanded .card-details {
+    max-height: 2400px;
+    opacity: 1;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 2px dashed rgba(245, 158, 11, 0.4);
+  }
+  
+  .card-details h4 {
+    color: #f59e0b;
+    font-size: 16px;
+    margin-bottom: 10px;
+    margin-top: 18px;
+  }
+  .card-details h4:first-child { margin-top: 0; }
+  
+  .card-details ul { list-style: none; padding: 0; }
+  .card-details ul li {
+    padding: 6px 0 6px 25px;
+    position: relative;
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .card-details ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 5px;
+    color: #06b6d4;
+    font-weight: 700;
+  }
+  .card-details ul li strong { color: #fff; }
+  
+  .card-details .fact {
+    background: rgba(139, 92, 246, 0.15);
+    border-left: 3px solid #8b5cf6;
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #cbd5e1;
+    margin-top: 15px;
+    line-height: 1.6;
+  }
+  .card-details .fact strong { color: #f59e0b; }
+  
+  .card-details .tip {
+    background: rgba(16, 185, 129, 0.12);
+    border-left: 3px solid #10b981;
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #cbd5e1;
+    margin-top: 12px;
+    line-height: 1.6;
+  }
+  .card-details .tip strong { color: #10b981; }
+  
+  .expand-hint {
+    margin-top: 15px;
+    font-size: 13px;
+    color: #94a3b8;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.3s;
+  }
+  .card:hover .expand-hint { color: #06b6d4; }
+  
+  .expand-hint .arrow {
+    display: inline-block;
+    transition: transform 0.4s;
+  }
+  .card.expanded .expand-hint .arrow { transform: rotate(180deg); }
+  .card.expanded .expand-hint { color: #f59e0b; }
+  
+  .tabs {
+    background: rgba(255,255,255,0.05);
+    border-radius: 20px;
+    padding: 30px;
+    border: 2px solid rgba(139,92,246,0.3);
+  }
+  
+  .tab-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+  }
+  
+  .tab-btn {
+    padding: 12px 25px;
+    background: rgba(139, 92, 246, 0.2);
+    border: 2px solid transparent;
+    color: #fff;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: all 0.3s;
+  }
+  .tab-btn:hover { background: rgba(139, 92, 246, 0.4); }
+  .tab-btn.active {
+    background: linear-gradient(90deg, #8b5cf6, #06b6d4);
+    border-color: #06b6d4;
+    transform: scale(1.05);
+  }
+  
+  .tab-content { display: none; animation: fadeIn 0.5s; }
+  .tab-content.active { display: block; }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .tab-content h3 { color: #f59e0b; margin-bottom: 15px; font-size: 26px; }
+  .tab-content > p { line-height: 1.7; color: #cbd5e1; margin-bottom: 15px; }
+  
+  .mode-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+    margin-top: 25px;
+  }
+  
+  .mode-info-box {
+    background: rgba(255,255,255,0.04);
+    border: 2px solid rgba(139,92,246,0.25);
+    border-radius: 15px;
+    padding: 20px;
+    transition: all 0.3s;
+  }
+  
+  .mode-info-box:hover {
+    border-color: #06b6d4;
+    background: rgba(6,182,212,0.06);
+    transform: translateY(-3px);
+  }
+  
+  .mode-info-box h4 {
+    color: #06b6d4;
+    font-size: 16px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .mode-info-box ul { list-style: none; padding: 0; }
+  .mode-info-box ul li {
+    padding: 5px 0 5px 20px;
+    position: relative;
+    color: #cbd5e1;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .mode-info-box ul li::before {
+    content: '•';
+    position: absolute;
+    left: 5px;
+    color: #f59e0b;
+    font-weight: 900;
+  }
+  .mode-info-box ul li strong { color: #fff; }
+  
+  /* ===== WEAPON STATS ===== */
+  .weapon-stats-section {
+    background: rgba(255,255,255,0.05);
+    border: 2px solid rgba(6,182,212,0.4);
+    border-radius: 20px;
+    padding: 30px;
+  }
+  
+  .weapon-stats-section h3 {
+    color: #f59e0b;
+    font-size: 24px;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  
+  .weapon-stats-sub {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 14px;
+    margin-bottom: 25px;
+  }
+  
+  .weapon-table-wrap { overflow-x: auto; }
+  
+  .weapon-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  
+  .weapon-table th {
+    background: rgba(139,92,246,0.25);
+    color: #06b6d4;
+    padding: 12px 14px;
+    text-align: left;
+    font-weight: 700;
+    white-space: nowrap;
+    border-bottom: 2px solid rgba(139,92,246,0.4);
+  }
+  
+  .weapon-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    color: #cbd5e1;
+    white-space: nowrap;
+  }
+  
+  .weapon-table tr:hover td { background: rgba(6,182,212,0.06); }
+  .weapon-table .w-name { color: #fff; font-weight: 700; }
+  .weapon-table .w-type { color: #94a3b8; font-size: 12px; }
+  .weapon-table .w-reload { color: #f59e0b; font-weight: 700; }
+  .weapon-table .w-dps { color: #06b6d4; font-weight: 700; }
+  
+  .weapon-note {
+    margin-top: 18px;
+    font-size: 12px;
+    color: #94a3b8;
+    line-height: 1.6;
+    text-align: center;
+  }
+  
+  /* ===== CHEST SIMULATOR ===== */
+  .chest-area {
+    background: rgba(255,255,255,0.05);
+    border: 2px solid rgba(245,158,11,0.4);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+  }
+  
+  .chest-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 35px;
+  }
+  
+  .stat-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(139,92,246,0.3);
+    border-radius: 12px;
+    padding: 15px 10px;
+    transition: all 0.3s;
+  }
+  
+  .stat-item:hover {
+    border-color: #06b6d4;
+    transform: translateY(-2px);
+  }
+  
+  .stat-label-small {
+    font-size: 12px;
+    color: #94a3b8;
+    margin-bottom: 5px;
+    font-weight: 600;
+  }
+  
+  .stat-value {
+    font-size: 22px;
+    font-weight: 900;
+    color: #06b6d4;
+    word-break: break-word;
+  }
+  
+  .stat-value.gold { color: #f59e0b; }
+  
+  .chest-btn {
+    font-size: 110px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s;
+    display: block;
+    margin: 0 auto;
+    filter: drop-shadow(0 0 30px rgba(245,158,11,0.7));
+    padding: 10px;
+  }
+  
+  .chest-btn:hover { transform: scale(1.1); }
+  .chest-btn:active { transform: scale(0.9); }
+  .chest-btn.opening { animation: chestShake 0.5s; }
+  
+  @keyframes chestShake {
+    0%, 100% { transform: rotate(0) scale(1); }
+    25% { transform: rotate(-12deg) scale(1.15); }
+    75% { transform: rotate(12deg) scale(1.15); }
+  }
+  
+  .chest-result {
+    margin-top: 30px;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+  }
+  
+  .chest-opening-text {
+    color: #f59e0b;
+    font-size: 20px;
+    font-weight: 700;
+    animation: pulseOpacity 0.8s infinite;
+  }
+  
+  @keyframes pulseOpacity {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+  
+  .chest-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 25px 40px;
+    border-radius: 20px;
+    border: 3px solid;
+    background: rgba(0,0,0,0.3);
+    animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    min-width: 260px;
+  }
+  
+  .chest-item-icon {
+    width: 100px;
+    height: 130px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .chest-item-icon svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    animation: iconBounce 0.6s;
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.4));
+  }
+  
+  .chest-item-icon.emoji {
+    font-size: 64px;
+    animation: iconBounce 0.6s;
+  }
+  
+  @keyframes iconBounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+  }
+  
+  .chest-item-name {
+    font-size: 20px;
+    font-weight: 900;
+    color: #fff;
+    text-align: center;
+  }
+  
+  .chest-item-rarity {
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    color: #000;
+  }
+  
+  .chest-item[data-rarity="common"] { border-color: #94a3b8; }
+  .chest-item[data-rarity="common"] .chest-item-rarity { background: #94a3b8; }
+  .chest-item[data-rarity="rare"] { border-color: #3b82f6; box-shadow: 0 0 25px rgba(59,130,246,0.4); }
+  .chest-item[data-rarity="rare"] .chest-item-rarity { background: #3b82f6; }
+  .chest-item[data-rarity="epic"] { border-color: #a855f7; box-shadow: 0 0 25px rgba(168,85,247,0.5); }
+  .chest-item[data-rarity="epic"] .chest-item-rarity { background: #a855f7; }
+  .chest-item[data-rarity="legendary"] { border-color: #f59e0b; box-shadow: 0 0 30px rgba(245,158,11,0.6); }
+  .chest-item[data-rarity="legendary"] .chest-item-rarity { background: #f59e0b; }
+  .chest-item[data-rarity="mythic"] { border-color: #ef4444; box-shadow: 0 0 35px rgba(239,68,68,0.6); }
+  .chest-item[data-rarity="mythic"] .chest-item-rarity { background: #ef4444; color: #fff; }
+  .chest-item[data-rarity="infinite"] {
+    border-color: #ec4899;
+    animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), infiniteGlow 1.5s infinite;
+  }
+  .chest-item[data-rarity="infinite"] .chest-item-rarity {
+    background: linear-gradient(90deg, #ec4899, #8b5cf6, #06b6d4);
+    color: #fff;
+  }
+  
+  @keyframes infiniteGlow {
+    0%, 100% { box-shadow: 0 0 40px rgba(236,72,153,0.7); }
+    50% { box-shadow: 0 0 70px rgba(139,92,246,0.9); }
+  }
+  
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.5); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  
+  .chest-rarity-info {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  
+  .rarity-chip {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #fff;
+    opacity: 0.8;
+  }
+  .rarity-chip.common { background: rgba(148,163,184,0.4); }
+  .rarity-chip.rare { background: rgba(59,130,246,0.5); }
+  .rarity-chip.epic { background: rgba(168,85,247,0.5); }
+  .rarity-chip.legendary { background: rgba(245,158,11,0.5); }
+  .rarity-chip.mythic { background: rgba(239,68,68,0.5); }
+  .rarity-chip.infinite { background: linear-gradient(90deg, #ec4899, #8b5cf6); }
+  
+  /* ===== SHOP ===== */
+  .shop-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+  }
+  
+  .filter-btn {
+    padding: 8px 20px;
+    background: rgba(139, 92, 246, 0.2);
+    border: 2px solid transparent;
+    color: #fff;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    transition: all 0.3s;
+  }
+  .filter-btn:hover { background: rgba(139, 92, 246, 0.4); }
+  .filter-btn.active {
+    background: linear-gradient(90deg, #8b5cf6, #06b6d4);
+    border-color: #06b6d4;
+  }
+  
+  .shop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+  }
+  
+  .shop-card {
+    background: rgba(255,255,255,0.05);
+    border: 2px solid rgba(139,92,246,0.3);
+    border-radius: 18px;
+    padding: 25px 20px;
+    text-align: center;
+    transition: all 0.4s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .shop-card:hover {
+    transform: translateY(-6px);
+    border-color: #06b6d4;
+    box-shadow: 0 15px 35px rgba(6,182,212,0.4);
+  }
+  
+  .shop-card.expanded {
+    border-color: #f59e0b;
+    box-shadow: 0 15px 40px rgba(245,158,11,0.4);
+  }
+  
+  .shop-card-icon {
+    width: 100px;
+    height: 130px;
+    margin: 0 auto 12px;
+    transition: transform 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .shop-card-icon svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.4));
+  }
+  
+  .shop-card:hover .shop-card-icon { transform: scale(1.1); }
+  
+  .shop-card-name {
+    font-size: 18px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  
+  .shop-card-type {
+    font-size: 12px;
+    color: #94a3b8;
+    margin-bottom: 10px;
+  }
+  
+  .shop-card-price {
+    font-size: 20px;
+    font-weight: 900;
+    color: #f59e0b;
+    margin-bottom: 10px;
+  }
+  
+  .shop-card-rarity {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 15px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #000;
+  }
+  
+  .shop-card[data-rarity="common"] .shop-card-rarity { background: #94a3b8; }
+  .shop-card[data-rarity="rare"] .shop-card-rarity { background: #3b82f6; }
+  .shop-card[data-rarity="epic"] .shop-card-rarity { background: #a855f7; }
+  .shop-card[data-rarity="legendary"] .shop-card-rarity { background: #f59e0b; }
+  .shop-card[data-rarity="mythic"] .shop-card-rarity { background: #ef4444; color: #fff; }
+  .shop-card[data-rarity="icon"] .shop-card-rarity { background: linear-gradient(90deg, #ec4899, #8b5cf6); color: #fff; }
+  
+  .shop-card-details {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease, margin-top 0.3s, padding-top 0.3s, opacity 0.3s;
+    opacity: 0;
+    text-align: left;
+  }
+  
+  .shop-card.expanded .shop-card-details {
+    max-height: 400px;
+    opacity: 1;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 2px dashed rgba(245,158,11,0.4);
+  }
+  
+  .shop-card-details p {
+    font-size: 13px;
+    color: #cbd5e1;
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+  
+  .shop-card-details .shop-note {
+    font-size: 11px;
+    color: #f59e0b;
+    font-weight: 600;
+    margin-top: 8px;
+  }
+  
+  .shop-toggle {
+    font-size: 11px;
+    color: #94a3b8;
+    margin-top: 12px;
+  }
+  .shop-card.expanded .shop-toggle { color: #f59e0b; }
+  
+  .shop-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px;
+    color: #94a3b8;
+    font-size: 16px;
+  }
+  
+  /* ===== TIMELINE ===== */
+  .timeline {
+    position: relative;
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 20px 0;
+  }
+  
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, #8b5cf6, #06b6d4, #f59e0b, #ef4444);
+    transform: translateX(-50%);
+    border-radius: 2px;
+    box-shadow: 0 0 20px rgba(139,92,246,0.6);
+  }
+  
+  .timeline-item {
+    position: relative;
+    width: 50%;
+    padding: 15px 40px;
+    margin-bottom: 20px;
+  }
+  
+  .timeline-item:nth-child(odd) { left: 0; text-align: right; }
+  .timeline-item:nth-child(even) { left: 50%; text-align: left; }
+  
+  .timeline-item::after {
+    content: '';
+    position: absolute;
+    width: 22px; height: 22px;
+    background: #f59e0b;
+    border: 4px solid #0a0e27;
+    border-radius: 50%;
+    top: 30px;
+    z-index: 2;
+    box-shadow: 0 0 18px #f59e0b;
+    transition: all 0.3s;
+  }
+  
+  .timeline-item:nth-child(odd)::after { right: -13px; }
+  .timeline-item:nth-child(even)::after { left: -13px; }
+  .timeline-item:hover::after { transform: scale(1.2); background: #06b6d4; }
+  
+  .timeline-content {
+    background: rgba(255,255,255,0.05);
+    border: 2px solid rgba(139,92,246,0.3);
+    border-radius: 18px;
+    padding: 22px 25px;
+    cursor: pointer;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .timeline-content:hover {
+    border-color: #06b6d4;
+    box-shadow: 0 10px 30px rgba(6,182,212,0.35);
+  }
+  
+  .timeline-content.expanded {
+    border-color: #f59e0b;
+    box-shadow: 0 15px 40px rgba(245,158,11,0.4);
+    background: rgba(255,255,255,0.08);
+  }
+  
+  .timeline-date {
+    font-size: 13px;
+    font-weight: 700;
+    color: #f59e0b;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  
+  .timeline-content h3 {
+    font-size: 22px;
+    color: #06b6d4;
+    margin-bottom: 10px;
+  }
+  
+  .timeline-content p {
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  
+  .timeline-details {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.6s ease, margin-top 0.4s, padding-top 0.4s, opacity 0.4s;
+    opacity: 0;
+    text-align: left;
+  }
+  
+  .timeline-content.expanded .timeline-details {
+    max-height: 900px;
+    opacity: 1;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 2px dashed rgba(245,158,11,0.4);
+  }
+  
+  .timeline-details h5 {
+    color: #f59e0b;
+    font-size: 14px;
+    margin-top: 12px;
+    margin-bottom: 8px;
+  }
+  .timeline-details h5:first-child { margin-top: 0; }
+  
+  .timeline-details ul { list-style: none; padding: 0; }
+  .timeline-details ul li {
+    padding: 4px 0 4px 20px;
+    position: relative;
+    color: #cbd5e1;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .timeline-details ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 3px;
+    color: #06b6d4;
+    font-weight: 700;
+  }
+  .timeline-details ul li strong { color: #fff; }
+  
+  .timeline-toggle {
+    font-size: 12px;
+    color: #94a3b8;
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .timeline-toggle .arrow {
+    display: inline-block;
+    transition: transform 0.4s;
+  }
+  .timeline-content.expanded .timeline-toggle .arrow { transform: rotate(180deg); }
+  .timeline-content.expanded .timeline-toggle { color: #f59e0b; }
+  
+  .quiz {
+    background: rgba(255,255,255,0.05);
+    border: 2px solid rgba(6, 182, 212, 0.4);
+    border-radius: 20px;
+    padding: 40px;
+  }
+  
+  .question {
+    margin-bottom: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px dashed rgba(139,92,246,0.25);
+  }
+  .question:last-child { border-bottom: none; padding-bottom: 0; }
+  
+  .question h4 {
+    font-size: 19px;
+    margin-bottom: 15px;
+    color: #06b6d4;
+    line-height: 1.4;
+  }
+  
+  .question.hard h4 { color: #f59e0b; }
+  .question.hard h4::after { content: ' 🧠'; font-size: 16px; }
+  
+  .answers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+  }
+  
+  .answer {
+    padding: 14px 20px;
+    background: rgba(139, 92, 246, 0.2);
+    border: 2px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .answer:hover { background: rgba(139, 92, 246, 0.4); }
+  .answer.correct { background: rgba(16, 185, 129, 0.5); border-color: #10b981; }
+  .answer.wrong { background: rgba(239, 68, 68, 0.5); border-color: #ef4444; }
+  .answer.disabled { pointer-events: none; opacity: 0.7; }
+  
+  .quiz-progress {
+    text-align: center;
+    font-size: 15px;
+    color: #94a3b8;
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+  .quiz-progress strong { color: #06b6d4; }
+  
+  .quiz-result {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 700;
+    margin-top: 25px;
+    padding: 25px;
+    border-radius: 15px;
+    background: linear-gradient(90deg, #8b5cf6, #06b6d4);
+    animation: fadeIn 0.6s;
+  }
+  
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 60px;
+    border-top: 2px solid rgba(139, 92, 246, 0.3);
+    color: #94a3b8;
+  }
+  
+  @media (max-width: 768px) {
+    header { padding: 15px 20px; flex-direction: column; gap: 10px; }
+    nav a { margin-left: 8px; margin-right: 8px; font-size: 12px; }
+    .hero h1 { font-size: 42px; }
+    .section-title { font-size: 30px; }
+    section { padding: 40px 20px; }
+    
+    .timeline::before { left: 20px; }
+    .timeline-item {
+      width: 100%;
+      left: 0 !important;
+      text-align: left !important;
+      padding: 15px 0 15px 50px;
+    }
+    .timeline-item::after { left: 9px !important; right: auto !important; }
+    
+    .chest-stats { grid-template-columns: 1fr; }
+    .chest-btn { font-size: 80px; }
+    .chest-area { padding: 25px 15px; }
+    .shop-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+    .shop-card-icon, .chest-item-icon { width: 80px; height: 105px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">FORTNITE</div>
+  <nav>
+    <a href="#about">Об игре</a>
+    <a href="#modes">Режимы</a>
+    <a href="#weapons">Оружие</a>
+    <a href="#chest">Сундук</a>
+    <a href="#shop">Магазин</a>
+    <a href="#history">Хронология</a>
+    <a href="#quiz">Викторина</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>FORTNITE</h1>
+  <p>Королевская битва, где сражаются 100 игроков, а последний выживший побеждает. Строй, стреляй, побеждай!</p>
+  <a href="#about" class="btn">Узнать больше</a>
+</div>
+
+<section id="about">
+  <h2 class="section-title">Об игре</h2>
+  <div class="cards">
+    <div class="card" onclick="toggleCard(this)">
+      <div class="card-icon">🏆</div>
+      <h3>Battle Royale</h3>
+      <p>100 игроков высаживаются на остров. Только один станет победителем. Собирай лут, строй укрытия и сражайся!</p>
+      <div class="card-details">
+        <h4>🎯 Как работает матч</h4>
+        <ul>
+          <li>Автобус пролетает над островом — выбираешь точку высадки</li>
+          <li>Собираешь оружие, щиты и ресурсы</li>
+          <li>Шторм постепенно сжимает игровую зону</li>
+          <li>Последний выживший получает «Victory Royale»</li>
+          <li>Матч длится примерно 15–25 минут</li>
+        </ul>
+        <h4>🎨 Редкость оружия</h4>
+        <ul>
+          <li><strong>Серое (обычное)</strong> — слабый урон, но часто попадается</li>
+          <li><strong>Зелёное (необычное)</strong> — небольшая прибавка к урону</li>
+          <li><strong>Синее (редкое)</strong> — заметно мощнее</li>
+          <li><strong>Фиолетовое (эпическое)</strong> — сильный урон</li>
+          <li><strong>Золотое (легендарное)</strong> — топ в обычном луте</li>
+          <li><strong>Мифическое</strong> — только у боссов и в особых событиях</li>
+        </ul>
+        <h4>📍 Горячие точки (Hot Drops)</h4>
+        <ul>
+          <li>Точки с лучшим лутом, но и с большим скоплением врагов</li>
+          <li>Классика: Tilted Towers, Salty Springs, Pleasant Park</li>
+          <li>Новичкам советуют высаживаться подальше от них</li>
+        </ul>
+        <h4>🛡️ Щиты и здоровье</h4>
+        <ul>
+          <li>Максимум здоровья — 100 HP</li>
+          <li>Максимум щита — 100 Shield</li>
+          <li>Щит поглощает урон первым</li>
+          <li>Мини-щит восстанавливает до 50</li>
+          <li>Большой щит восстанавливает до 100</li>
+        </ul>
+        <div class="tip">
+          <strong>💡 Совет новичкам:</strong> сначала ищи щит и аптечки, а не оружие. Здоровье важнее урона — без него ты не доживёшь до финала.
+        </div>
+        <div class="fact">
+          <strong>📌 Факт:</strong> Первый матч Fortnite Battle Royale состоялся 26 сентября 2017 года. Игра быстро стала феноменом благодаря бесплатной модели и уникальной механике строительства.
+        </div>
+      </div>
+      <div class="expand-hint">Нажми, чтобы узнать больше <span class="arrow">▾</span></div>
+    </div>
+    
+    <div class="card" onclick="toggleCard(this)">
+      <div class="card-icon">🔨</div>
+      <h3>Строительство</h3>
+      <p>Уникальная механика: строй стены, полы, лестницы и крыши из дерева, камня и металла прямо во время боя.</p>
+      <div class="card-details">
+        <h4>🪵 Материалы</h4>
+        <ul>
+          <li><strong>Дерево</strong> — быстро строится, но легко ломается (150 HP)</li>
+          <li><strong>Камень</strong> — баланс скорости и прочности (300 HP)</li>
+          <li><strong>Металл</strong> — самый прочный, но медленный (450 HP)</li>
+          <li>Каждый материал собирается с разных объектов на карте</li>
+        </ul>
+        <h4>🏗️ Типы построек</h4>
+        <ul>
+          <li><strong>Стена</strong> — защита от пуль</li>
+          <li><strong>Пол</strong> — площадка для строительства</li>
+          <li><strong>Лестница</strong> — передвижение вверх</li>
+          <li><strong>Крыша (пирамида)</strong> — защита сверху</li>
+        </ul>
+        <h4>⚡ Продвинутые техники</h4>
+        <ul>
+          <li><strong>90s</strong> — быстрое подъёмочное строительство (2 стены + лестница)</li>
+          <li><strong>Edit</strong> — редактирование построек для стрельбы через окна</li>
+          <li><strong>Tunneling</strong> — прокладка туннелей под огнём</li>
+          <li><strong>Box Fight</strong> — ближний бой в замкнутом пространстве</li>
+          <li><strong>Crank</strong> — быстрое строительство вверх</li>
+        </ul>
+        <h4>🎯 Строительство в бою</h4>
+        <ul>
+          <li>Строй стену сразу после получения урона</li>
+          <li>Всегда держи материал под рукой</li>
+          <li>Используй правки для контратаки</li>
+          <li>Не забывай про крышу над головой</li>
+        </ul>
+        <div class="tip">
+          <strong>💡 Совет:</strong> тренируй 90s в Creative-режиме. Это базовая техника, без которой в соревновательном Fortnite никуда.
+        </div>
+        <div class="fact">
+          <strong>📌 Факт:</strong> В 2022 году Epic Games добавили режим Zero Build — без строительства. Это привлекло миллионы новых игроков и разделило сообщество на два лагеря.
+        </div>
+      </div>
+      <div class="expand-hint">Нажми, чтобы узнать больше <span class="arrow">▾</span></div>
+    </div>
+    
+    <div class="card" onclick="toggleCard(this)">
+      <div class="card-icon">🎨</div>
+      <h3>Кастомизация</h3>
+      <p>Тысячи скинов, эмоций, кирок и дельтапланов. Выражай себя и выделяйся на поле боя!</p>
+      <div class="card-details">
+        <h4>✨ Что можно кастомизировать</h4>
+        <ul>
+          <li>Скин персонажа (более 1500 вариантов)</li>
+          <li>Кирка (сбор ресурсов)</li>
+          <li>Дельтаплан (спуск с автобуса)</li>
+          <li>Эмоции и танцы</li>
+          <li>Обои загрузочных экранов</li>
+          <li>Музыкальные треки</li>
+          <li>Визуальные эффекты (контузинг и т.д.)</li>
+        </ul>
+        <h4>💎 Редкости скинов и цены</h4>
+        <ul>
+          <li><strong>Обычные</strong> — 800 V-Bucks</li>
+          <li><strong>Редкие</strong> — 1200 V-Bucks</li>
+          <li><strong>Эпические</strong> — 1500 V-Bucks</li>
+          <li><strong>Легендарные</strong> — 2000 V-Bucks</li>
+          <li><strong>Иконы (коллаборации)</strong> — до 2800 V-Bucks</li>
+        </ul>
+        <h4>🤝 Крупные коллаборации</h4>
+        <ul>
+          <li>Marvel (Человек-паук, Тор, Доктор Стрэндж)</li>
+          <li>DC (Бэтмен, Джокер, Харли Квинн)</li>
+          <li>Star Wars (Мандалорец, Дарт Вейдер)</li>
+          <li>Dragon Ball (Гоку, Вегета)</li>
+          <li>Naruto (Наруто, Саске, Какаши)</li>
+          <li>God of War (Кратос)</li>
+          <li>Halo (Мастер Чиф)</li>
+          <li>Among Us, Rick and Morty и десятки других</li>
+        </ul>
+        <h4>💳 Как получить V-Bucks</h4>
+        <ul>
+          <li>Покупка за реальные деньги</li>
+          <li>Battle Pass (самый выгодный способ)</li>
+          <li>Квесты и события</li>
+          <li>Ежедневные награды</li>
+        </ul>
+        <div class="fact">
+          <strong>📌 Факт:</strong> Некоторые скины (например, Renegade Raider) стали легендарными из-за редкости — их больше нельзя получить, а цена на аукционах доходит до тысяч долларов.
+        </div>
+      </div>
+      <div class="expand-hint">Нажми, чтобы узнать больше <span class="arrow">▾</span></div>
+    </div>
+    
+    <div class="card" onclick="toggleCard(this)">
+      <div class="card-icon">👥</div>
+      <h3>Режимы игры</h3>
+      <p>Соло, дуо, сквад, творческий режим, сражения на арене — каждый найдёт свой стиль игры.</p>
+      <div class="card-details">
+        <h4>👨‍👩‍👧‍👦 Командные форматы</h4>
+        <ul>
+          <li><strong>Соло</strong> — 1 против 99</li>
+          <li><strong>Дуо</strong> — команды по 2 игрока</li>
+          <li><strong>Сквад</strong> — команды по 4 игрока</li>
+        </ul>
+        <h4>🎮 Особые режимы</h4>
+        <ul>
+          <li><strong>Zero Build</strong> — без строительства</li>
+          <li><strong>Ranked</strong> — рейтинговые матчи</li>
+          <li><strong>Creative</strong> — карты от сообщества</li>
+          <li><strong>LEGO Fortnite</strong> — выживание и крафт</li>
+          <li><strong>Rocket Racing</strong> — гонки</li>
+          <li><strong>Fortnite Festival</strong> — ритм-игра</li>
+          <li><strong>Ballistic</strong> — тактический шутер 5×5</li>
+        </ul>
+        <h4>🏅 Ранги (Ranked)</h4>
+        <ul>
+          <li>Bronze → Silver → Gold</li>
+          <li>Platinum → Diamond</li>
+          <li>Elite → Champion</li>
+          <li><strong>Unreal</strong> — высший ранг</li>
+        </ul>
+        <h4>🌐 Платформы и кроссплей</h4>
+        <ul>
+          <li>PC (Windows, macOS)</li>
+          <li>PlayStation 4/5</li>
+          <li>Xbox One / Series X|S</li>
+          <li>Nintendo Switch</li>
+          <li>Android и iOS</li>
+          <li>Полная кроссплатформенность — играй с друзьями на любой системе</li>
+        </ul>
+        <div class="tip">
+          <strong>💡 Совет:</strong> в Ranked лучше играть с командой на голосовой связи — рандомы часто подводят в решающий момент.
+        </div>
+        <div class="fact">
+          <strong>📌 Факт:</strong> Fortnite — одна из немногих игр с полноценным кроссплеем между всеми платформами, включая мобильные устройства.
+        </div>
+      </div>
+      <div class="expand-hint">Нажми, чтобы узнать больше <span class="arrow">▾</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="modes">
+  <h2 class="section-title">Игровые режимы</h2>
+  <div class="tabs">
+    <div class="tab-buttons">
+      <button class="tab-btn active" onclick="switchTab(0, this)">Battle Royale</button>
+      <button class="tab-btn" onclick="switchTab(1, this)">Творческий</button>
+      <button class="tab-btn" onclick="switchTab(2, this)">Zero Build</button>
+      <button class="tab-btn" onclick="switchTab(3, this)">LEGO Fortnite</button>
+    </div>
+    
+    <div class="tab-content active">
+      <h3>🔥 Battle Royale</h3>
+      <p>Классический и главный режим Fortnite. 100 игроков высаживаются на огромный остров, собирают лут и сражаются, пока не останется один. Шторм постоянно сжимает зону, заставляя игроков двигаться к центру.</p>
+      <div class="mode-info-grid">
+        <div class="mode-info-box">
+          <h4>📊 Характеристики</h4>
+          <ul>
+            <li><strong>Игроков:</strong> 100</li>
+            <li><strong>Длительность:</strong> 15–25 минут</li>
+            <li><strong>Форматы:</strong> соло / дуо / сквад</li>
+            <li><strong>Победа:</strong> «#1 Victory Royale»</li>
+            <li><strong>Рейтинг:</strong> Ranked от Bronze до Unreal</li>
+          </ul>
+        </div>
+        <div class="mode-info-box">
+          <h4>🎯 Как играть</h4>
+          <ul>
+            <li>Выбери точку высадки с автобуса</li>
+            <li>Собирай оружие, щиты и материалы</li>
+            <li>Строй укрытия во время боя</li>
+            <li>Следи за штормом и двигайся к центру</li>
+            <li>Оставайся последним выжившим</li>
+          </ul>
+        </div>
+        <div class="mode-info-box">
+          <h4>💡 Советы</h4>
+          <ul>
+            <li>Не высаживайся в горячих точках новичком</li>
+            <li>Сначала щит, потом оружие</li>
+            <li>Всегда держи материалы для строительства</li>
+            <li>Слушай звуки шагов и выстрелов</li>
+            <li>Используй рельеф как укрытие</li>
+          </ul>
+        </div>
+        <div class="mode-info-box">
+          <h4>✨ Особенности</h4>
+          <ul>
+            <li>Уникальная механика строительства</li>
+            <li>Сезонные обновления карты</li>
+            <li>Battle Pass с наградами</li>
+            <li>Ежедневные и еженедельные квесты</li>
+            <li>Коллаборации с другими франшизами</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    <div class="tab-content">
+      <h3>🎨 Fortnite Creative</h3>
+      <p>Творческий режим, где игроки создают собственные миры, мини-игры и карты. Полная свобода — от гонок и паркура до сюжетных приключений и хорроров. Можно играть как одному, так и с друзьями.</p>
+      <div class="mode-info-grid">
+        <div class="mode-info-box">
+          <h4>📊 Характеристики</h4>
+          <ul>
+            <li><strong>Игроков:</strong> до 16 в одной карте</li>
+            <li><strong>Длительность:</strong> не ограничена</li>
+            <li><strong>Карт:</strong> миллионы от сообщества</li>
+            <li><strong>Ресурсы:</strong> неограниченные</li>
+            <li><strong>Доступ:</strong> бесплатно для всех</li>
+          </ul>
+        </div>
+        <div class="mode-info-box">
+          <h4>🎯 Как играть</h4>
+          <ul>
+            <li>Открой меню режимов и выбери Creative</li>
+            <li>Найди карту по коду или названию</li>
+            <li>Или создай свою карту с нуля</li>
+            <li>Используй редактор для постройки</li>
+            <li>Публикуй карты и получай лайки</li>
+          </ul>
+        </div>
+        <div class="mode-info-box">
+          <h4>💡 Советы</h4>
+          <ul>
+            <li>Начни с готовых шаблонов</li>
+            <li>Изучи механизмы (devices) для логики</li>
+            <li>Играй с друзьями для тестирования</li>
+            <li>Смотри популярные карты для вдохновения</li>
+            <li>Публикуй свои карты — лучшие попадают в ротацию</li>
+          </ul>
+        </div>
+        <div class="mode-info-box">
+          <h4>✨ Особенности</h4>
+          <ul>
+            <li>Редактор уровней и логика</li>
+            <li>Коды карт для быстрого доступа</li>
+            <li>Огромная библиотека ассетов</li>
+            <li>Возможность делать собственные режимы</li>
+            <li>Турниры и ивенты от Epic Games</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    <div class="tab-content">
+      <h3>⚔️ Zero Build</h3>
+      <p>Режим без строительства — только чистая стрельба, тактика и передвижение. Появился в 2022 году и стал отдельным большим направлением Fortnite. Идеально подходит новичкам и любителям классических шутеров.</p>
+      <div class="mode-info-grid">
+        <div class="mode-info-box">
+          <h4>📊 Характеристики</h4>
+          <ul>
+            <li><strong>Игроков:</strong> 100 (как в BR)</li>
+            <li><strong>Длительность:</strong> 15–25 минут</li>
+            <li><strong>Строительство:</strong> полностью отключено</li>
+            <li><strong>Щиты:</strong> ускоренное восстановление</li>
+            <li><strong>Форматы:</strong> соло / дуо / сквад</li>
+          </ul>
+        </div>
+        <div class="mode-info-box">
+          <h4>🎯 Как играть</h4>
+          <ul>
+            <li>Используй рельеф и здания как укрытия</li>
+            <li>Активно двигайся во время боя</li>
+            <li>Пользуйся зиплайнами и прыжками</li>
+            <li>Контролируй высоту — она важна</li>
+            <li>Сражайся на дистанции или в упор</li>
+          </ul>
+        </div>
+        <div class="mode-info-box">
+          <h4>💡 Советы</h4>
+          <ul>
+            <li>Чаще используй приседание (crouch)</li>
+            <li>Не стой на открытом месте</li>
+            <li>Слушай шаги — враг может быть рядом</li>
+            <li>Изучи карту и все укрытия</li>
+            <li>Тренируй аим — это залог победы</li>
+          </ul>
+        </div>
+        <div class="mode-info-box">
+          <h4>✨ Особенности</h4>
+          <ul>
+            <li>Никакого строительства</li>
+            <li>Увеличенное здоровье щитов</li>
+            <li>Зип-лайны и специальные прыжки</li>
+            <li>Отдельный пул игроков и ранг</li>
+            <li>Идеален для новичков</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    <div class="tab-content">
+      <h3>🧱 LEGO Fortnite</h3>
+      <p>Кооперативный режим выживания в стиле LEGO. Строй, исследуй мир, создавай инструменты, развивай деревню и сражайся с врагами вместе с друзьями. Вышел в декабре 2023 года как часть большой экосистемы Fortnite.</p>
+      <div class="mode-info-grid">
+        <div class="mode-info-box">
+          <h4>📊 Характеристики</h4>
+          <ul>
+            <li><strong>Игроков:</strong> до 8 в кооперативе</li>
+            <li><strong>Жанр:</strong> выживание и крафт</li>
+            <li><strong>Стиль:</strong> LEGO-графика</li>
+            <li><strong>Мир:</strong> процедурная генерация</li>
+            <li><strong>Доступ:</strong> бесплатно всем игрокам</li>
+          </ul>
+        </div>
+        <div class="mode-info-box">
+          <h4>🎯 Как играть</h4>
+          <ul>
+            <li>Начни с простой хижины</li>
+            <li>Собирай ресурсы (дерево, камень, еда)</li>
+            <li>Крафти инструменты и оружие</li>
+            <li>Строй деревню и приглашай NPC</li>
+            <li>Исследуй мир и сражайся с врагами</li>
+          </ul>
+        </div>
+        <div class="mode-info-box">
+          <h4>💡 Советы</h4>
+          <ul>
+            <li>Сначала построй укрытие до ночи</li>
+            <li>Найди NPC — они помогут в деревне</li>
+            <li>Изучи все рецепты крафта</li>
+            <li>Не заходи в тёмные пещеры без факела</li>
+            <li>Играй с друзьями — веселее и проще</li>
+          </ul>
+        </div>
+        <div class="mode-info-box">
+          <h4>✨ Особенности</h4>
+          <ul>
+            <li>LEGO-стиль персонажей и мира</li>
+            <li>Глубокая система крафта</li>
+            <li>Развитие собственной деревни</li>
+            <li>Исследование и приключения</li>
+            <li>Кросс-прогрессия с другими режимами</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="weapons">
+  <h2 class="section-title">Характеристики оружия</h2>
+  <div class="weapon-stats-section">
+    <h3>🔥 Chapter 8 Season 1 (Fortnite Infinite) — Battle Royale</h3>
+    <p class="weapon-stats-sub">Легендарное качество, если не указано иное</p>
+    <div class="weapon-table-wrap">
+      <table class="weapon-table">
+        <thead>
+          <tr>
+            <th>Оружие</th><th>Тип</th><th>Урон (тело)</th><th>Урон (голова)</th>
+            <th>Скорострельность</th><th>Магазин</th><th>Перезарядка</th><th>DPS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="w-name">Knock Tally Shotgun</td><td class="w-type">Дробовик</td><td>38.7</td><td>58.05</td><td>6</td><td>12</td><td class="w-reload">2.21s</td><td class="w-dps">232</td></tr>
+          <tr><td class="w-name">Stampede SMG</td><td class="w-type">ПП</td><td>15</td><td>25</td><td>13</td><td>40</td><td class="w-reload">1.2s</td><td class="w-dps">195</td></tr>
+          <tr><td class="w-name">Veiled Precision SMG</td><td class="w-type">ПП</td><td>18</td><td>—</td><td>10.4</td><td>—</td><td class="w-reload">—</td><td class="w-dps">187</td></tr>
+          <tr><td class="w-name">Shield Breaker AR</td><td class="w-type">Винтовка</td><td>15</td><td>22.5</td><td>12.25</td><td>33</td><td class="w-reload">2.79s</td><td class="w-dps">184</td></tr>
+          <tr><td class="w-name">Striker AR</td><td class="w-type">Винтовка</td><td>22</td><td>—</td><td>7.9</td><td>—</td><td class="w-reload">—</td><td class="w-dps">174</td></tr>
+          <tr><td class="w-name">Crown Holder AR</td><td class="w-type">Винтовка</td><td>42</td><td>77.7</td><td>4</td><td>27</td><td class="w-reload">2.07s</td><td class="w-dps">168</td></tr>
+          <tr><td class="w-name">Lancehead Pistol</td><td class="w-type">Пистолет</td><td>20</td><td>—</td><td>7.7</td><td>—</td><td class="w-reload">—</td><td class="w-dps">154</td></tr>
+          <tr><td class="w-name">Last Gasp Pistol</td><td class="w-type">Пистолет</td><td>58</td><td>—</td><td>2.25</td><td>—</td><td class="w-reload">1.87s</td><td class="w-dps">131</td></tr>
+          <tr><td class="w-name">Wall Warden DMR</td><td class="w-type">Марксманская</td><td>64</td><td>118.4</td><td>2</td><td>10</td><td class="w-reload">2.79s</td><td class="w-dps">128</td></tr>
+          <tr><td class="w-name">Shatterpoint Shotgun</td><td class="w-type">Дробовик</td><td>97</td><td>155.2</td><td>0.96</td><td>5</td><td class="w-reload">3.96s</td><td class="w-dps">93</td></tr>
+          <tr><td class="w-name">Thunder Shotgun</td><td class="w-type">Дробовик</td><td>113.3</td><td>—</td><td>0.76</td><td>8</td><td class="w-reload">5.37s</td><td class="w-dps">86</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="weapon-note">
+      Данные основаны на легендарном качестве (кроме отдельно указанных случаев).<br>
+      DPS рассчитан без учёта перезарядки. В текущем сезоне также доступны Infinite-версии оружия с дополнительными перками.
+    </p>
+  </div>
+</section>
+
+<section id="chest">
+  <h2 class="section-title">Симулятор сундука</h2>
+  <p style="text-align:center; color:#cbd5e1; margin-bottom:35px; font-size:17px;">
+    Нажми на сундук и попробуй выбить легендарный или бесконечный лут! 🎁
+  </p>
+  <div class="chest-area">
+    <div class="chest-stats">
+      <div class="stat-item">
+        <div class="stat-label-small">Открыто сундуков</div>
+        <div class="stat-value" id="chestCount">0</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label-small">Всего V-Bucks</div>
+        <div class="stat-value gold" id="chestVBucks">0</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label-small">Лучший дроп</div>
+        <div class="stat-value" id="bestDrop">—</div>
+      </div>
+    </div>
+    <button class="chest-btn" onclick="openChest()" id="chestBtn">🎁</button>
+    <div class="chest-result" id="chestResult">
+      <p style="color: #94a3b8; font-size: 16px;">Нажми на сундук, чтобы открыть!</p>
+    </div>
+    <div class="chest-rarity-info">
+      <span class="rarity-chip common">COMMON 40%</span>
+      <span class="rarity-chip rare">RARE 25%</span>
+      <span class="rarity-chip epic">EPIC 18%</span>
+      <span class="rarity-chip legendary">LEGENDARY 10%</span>
+      <span class="rarity-chip mythic">MYTHIC 5%</span>
+      <span class="rarity-chip infinite">INFINITE 2%</span>
+    </div>
+  </div>
+</section>
+
+<section id="shop">
+  <h2 class="section-title">Магазин</h2>
+  <p style="text-align:center; color:#cbd5e1; margin-bottom:35px; font-size:17px;">
+    Скины, которые можно купить <strong style="color:#f59e0b;">только за V-Bucks</strong> в магазине предметов. Нажми на карточку, чтобы узнать подробности 🛒
+  </p>
+  <div class="shop-filters">
+    <button class="filter-btn active" onclick="filterShop('all', this)">Все</button>
+    <button class="filter-btn" onclick="filterShop('rare', this)">Rare</button>
+    <button class="filter-btn" onclick="filterShop('epic', this)">Epic</button>
+    <button class="filter-btn" onclick="filterShop('legendary', this)">Legendary</button>
+    <button class="filter-btn" onclick="filterShop('icon', this)">Icon Series</button>
+  </div>
+  <div class="shop-grid" id="shopGrid"></div>
+</section>
+
+<section id="history">
+  <h2 class="section-title">Хронология Fortnite</h2>
+  <p style="text-align:center; color:#cbd5e1; margin-bottom:35px; font-size:17px;">
+    Нажми на любую главу, чтобы узнать подробности 📖
+  </p>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-content" onclick="toggleTimeline(this)">
+        <div class="timeline-date">2017 — 2019</div>
+        <h3>Глава 1: Рождение легенды</h3>
+        <p>Первая карта, первые сезоны и стремительный взлёт Fortnite к мировой славе.</p>
+        <div class="timeline-details">
+          <h5>🎉 Ключевые события</h5>
+          <ul>
+            <li>Сентябрь 2017 — запуск Battle Royale</li>
+            <li>Первый Battle Pass с сезоном 2</li>
+            <li>10 сезонов и постоянные обновления</li>
+            <li>Ивент с Таносом (Marvel) — первый крупный кроссовер</li>
+            <li>Куб Кевина — загадочный фиолетовый куб на карте</li>
+            <li>Финальный ивент с Кракеном и «Чёрной дырой»</li>
+          </ul>
+          <h5>🗺️ Известные локации</h5>
+          <ul>
+            <li>Tilted Towers — главная горячая точка</li>
+            <li>Pleasant Park — классика для новичков</li>
+            <li>Loot Lake — озеро с лутом</li>
+            <li>Dusty Depot — стартовая локация</li>
+          </ul>
+        </div>
+        <div class="timeline-toggle">Подробнее <span class="arrow">▾</span></div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-content" onclick="toggleTimeline(this)">
+        <div class="timeline-date">2019 — 2021</div>
+        <h3>Глава 2: Новый остров</h3>
+        <p>Полностью переработанная карта, новые механики и ещё больше коллабораций.</p>
+        <div class="timeline-details">
+          <h5>🎉 Ключевые события</h5>
+          <ul>
+            <li>Полностью новый остров после затопления</li>
+            <li>Появление Эпицентров (POI) нового типа</li>
+            <li>Коллаборации с Deadpool, Aquaman, Iron Man</li>
+            <li>Ивент «Device» с волной воды</li>
+            <li>Корабль Мародёров и Агенты в сезоне 2</li>
+            <li>Сезон с пришельцами (Chapter 2, Season 7)</li>
+          </ul>
+          <h5>🆕 Новые механики</h5>
+          <ul>
+            <li>Система контрактов и NPC</li>
+            <li>Автомобили и транспорт</li>
+            <li>Плавание и рыбалка</li>
+            <li>Первые песочные события</li>
+          </ul>
+        </div>
+        <div class="timeline-toggle">Подробнее <span class="arrow">▾</span></div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-content" onclick="toggleTimeline(this)">
+        <div class="timeline-date">2021 — 2022</div>
+        <h3>Глава 3: Вторжение</h3>
+        <p>Пришельцы, кубы и перевёрнутый остров — самая необычная глава.</p>
+        <div class="timeline-details">
+          <h5>🎉 Ключевые события</h5>
+          <ul>
+            <li>Пришельцы и НЛО в сезоне 7</li>
+            <li>Королева кубов и Пурпурный шторм</li>
+            <li>Событие «End of Chapter 2» — перевёрнутый остров</li>
+            <li>Военное усилие (War Effort) с инопланетянами</li>
+            <li>Коллаборации с Naruto и Arcane</li>
+          </ul>
+          <h5>🌌 Особенности</h5>
+          <ul>
+            <li>Перевёрнутая карта после ивента</li>
+            <li>Новые биомы и погодные эффекты</li>
+            <li>Механика «Кубов» и их влияние на остров</li>
+          </ul>
+        </div>
+        <div class="timeline-toggle">Подробнее <span class="arrow">▾</span></div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-content" onclick="toggleTimeline(this)">
+        <div class="timeline-date">2022 — 2023</div>
+        <h3>Глава 4: Реальность и хаос</h3>
+        <p>Выход Zero Build, вторжение Chrome и революционные события.</p>
+        <div class="timeline-details">
+          <h5>🎉 Ключевые события</h5>
+          <ul>
+            <li>Выход режима Zero Build (март 2022)</li>
+            <li>Вторжение Chrome — серебристая жидкость</li>
+            <li>Reality Tree и изменения биомов</li>
+            <li>Событие «Fracture» — конец главы</li>
+            <li>Коллаборации с Dragon Ball, Halo, My Hero Academia</li>
+          </ul>
+          <h5>🆕 Новые механики</h5>
+          <ul>
+            <li>Zero Build как отдельный большой режим</li>
+            <li>Вертолёты и транспорт</li>
+            <li>Механика Chrome и его влияние на лут</li>
+            <li>Улучшенная система квестов</li>
+          </ul>
+        </div>
+        <div class="timeline-toggle">Подробнее <span class="arrow">▾</span></div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-content" onclick="toggleTimeline(this)">
+        <div class="timeline-date">2023 — 2024</div>
+        <h3>Глава 5: Новое начало</h3>
+        <p>Полностью новая карта и запуск целой экосистемы режимов.</p>
+        <div class="timeline-details">
+          <h5>🎉 Ключевые события</h5>
+          <ul>
+            <li>Совершенно новая карта после Fracture</li>
+            <li>Запуск LEGO Fortnite (декабрь 2023)</li>
+            <li>Запуск Rocket Racing (гонки)</li>
+            <li>Запуск Fortnite Festival (ритм-игра)</li>
+            <li>Ballistic — тактический шутер 5×5</li>
+            <li>Коллаборации с Naruto, TMNT, Family Guy, Metal Gear</li>
+          </ul>
+          <h5>🌟 Экосистема режимов</h5>
+          <ul>
+            <li>Fortnite перестал быть только Battle Royale</li>
+            <li>Кросс-прогрессия между режимами</li>
+            <li>Единый Battle Pass для всех режимов</li>
+            <li>Новые способы игры для разных аудиторий</li>
+          </ul>
+        </div>
+        <div class="timeline-toggle">Подробнее <span class="arrow">▾</span></div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-content" onclick="toggleTimeline(this)">
+        <div class="timeline-date">2024 — 2025</div>
+        <h3>Глава 6: Финал и новое начало</h3>
+        <p>Японская мифология, ограбления, супергерои, нашествие жуков и Симпсоны — самая насыщенная глава.</p>
+        <div class="timeline-details">
+          <h5>🎉 Ключевые события</h5>
+          <ul>
+            <li>Сезон 1 «Hunters» (декабрь 2024 — февраль 2025) — японская мифология, паркур и Годзилла</li>
+            <li>Сезон 2 «Lawless» (февраль — май 2025) — ограбления, золотая лихорадка и Мидас</li>
+            <li>Мини-сезон «Galactic Battle» (май — июнь 2025) — Star Wars: повстанцы против Империи</li>
+            <li>Сезон 3 «Super» (июнь — август 2025) — супергерои и Супермен</li>
+            <li>Сезон 4 «Shock 'N Awesome» (август — ноябрь 2025) — нашествие жуков и R.X.O.</li>
+            <li>Мини-сезон «The Simpsons» (ноябрь 2025) — полноценная карта Спрингфилда</li>
+          </ul>
+          <h5>🌟 Финал главы</h5>
+          <ul>
+            <li>Событие «Zero Hour» (29 ноября 2025) — более 10 миллионов игроков</li>
+            <li>Первый в истории Fortnite сезон, полностью посвящённый «Симпсонам»</li>
+            <li>Переход к Главе 7 и новому острову «Golden Coast»</li>
+          </ul>
+        </div>
+        <div class="timeline-toggle">Подробнее <span class="arrow">▾</span></div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-content" onclick="toggleTimeline(this)">
+        <div class="timeline-date">2025 — 2026</div>
+        <h3>Глава 7: Новая эра и Fortnite Infinite</h3>
+        <p>Западное побережье, Голливуд, супергерои, Раннеры и грандиозный финал с новым этапом игры.</p>
+        <div class="timeline-details">
+          <h5>🎉 Ключевые события</h5>
+          <ul>
+            <li>Сезон 1 «Pacific Break» (ноябрь 2025 — март 2026) — остров Golden Coast, сёрфинг по шторму и Марти МакФлай</li>
+            <li>Сезон 2 «Showdown» (март — июнь 2026) — противостояние Фонда и Ледяного Короля</li>
+            <li>Сезон 3 «Runners» (июнь — август 2026) — возвращение Спрайтов и Джон Уик в стиле комиксов</li>
+            <li>Сезон 4 «Override» (август — ноябрь 2026) — хакерские способности, Cheat Codes и новые Спрайты</li>
+            <li>Мини-сезон «Treasure Hunters» (ноябрь — декабрь 2026)</li>
+          </ul>
+          <h5>🌟 Финал и будущее</h5>
+          <ul>
+            <li>Событие «Fortnitemares 2026» (октябрь) — Фредди Крюгер, FNAF, Slender Man и другие хоррор-коллаборации</li>
+            <li>Финал Главы 7 — событие «Out of Time» (5 декабря 2026) с выступлением Drake и рекордом в 19 миллионов игроков</li>
+            <li>Запуск Fortnite Infinite — «новой эры» Battle Royale с новым Battle Pass и LEGO Mini-Pass</li>
+          </ul>
+        </div>
+        <div class="timeline-toggle">Подробнее <span class="arrow">▾</span></div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-content" onclick="toggleTimeline(this)">
+        <div class="timeline-date">Декабрь 2026 — Март 2027</div>
+        <h3>Глава 8: Fortnite Infinite — Season 1</h3>
+        <p>Официальный запуск Chapter 8 Season 1, известного как Fortnite Infinite. Новый остров Barrier Bay, переработанный лут-пул и рарность Infinite.</p>
+        <div class="timeline-details">
+          <h5>🎉 Ключевые события</h5>
+          <ul>
+            <li>5 декабря 2026 — запуск Fortnite Infinite (официально Chapter 8 Season 1) после события «Out of Time»</li>
+            <li>Новый остров Barrier Bay с гигантской стеной на севере, за которой скрывается неизвестная территория</li>
+            <li>Все 19 оружий из предыдущего пула убраны (vaulted), добавлено 12 новых</li>
+            <li>Новая рарность Infinite — мощные версии оружия с дополнительными перками, доступные из Infinite Vaults и Infinite Towers</li>
+            <li>Сезон продлится до 4 марта 2027 года</li>
+          </ul>
+          <h5>🔫 Ключевое оружие сезона</h5>
+          <ul>
+            <li><strong>Knock Tally Shotgun</strong> — автоматический дробовик с самым высоким DPS в пуле (232)</li>
+            <li><strong>Crown Holder AR</strong> — тяжёлая винтовка с оптикой, лучший урон за выстрел среди AR</li>
+            <li><strong>Shield Breaker AR</strong> — винтовка с бонусным уроном по щитам</li>
+            <li><strong>Stampede SMG</strong> — ПП для агрессивного стиля: стреляет и перезаряжается на бегу</li>
+            <li><strong>Wall Warden DMR</strong> — марксманская винтовка с тепловизором</li>
+          </ul>
+        </div>
+        <div class="timeline-toggle">Подробнее <span class="arrow">▾</span></div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-content" onclick="toggleTimeline(this)">
+        <div class="timeline-date">Сентябрь — Декабрь 2026</div>
+        <h3>Новая Глава 1: Fortnite OG — Season X (Финал)</h3>
+        <p>Возвращение к классической карте Chapter 1. Сезон X стал финальным для OG-режима перед перезапуском в 2027 году.</p>
+        <div class="timeline-details">
+          <h5>🎉 Ключевые события</h5>
+          <ul>
+            <li>3 сентября 2026 — старт OG Season X, воссоздающего финальный сезон оригинальной Главы 1</li>
+            <li>Возвращение метеора над островом — на него можно высадиться прямо в матче</li>
+            <li>Скелет Пожирателя снова появляется к северо-западу от Salty Springs</li>
+            <li>Возвращение Rift Zones, которые меняют локации на карте</li>
+            <li>Возвращение Мехов (Mechs) — культовой техники из оригинального Season X</li>
+            <li>5 декабря 2026 — OG Season X завершается, режим OG временно уходит на паузу</li>
+          </ul>
+          <h5>🔮 Что дальше</h5>
+          <ul>
+            <li>Epic официально подтвердила: следующая эра Fortnite OG запланирована на конец 2027 года</li>
+            <li>Пока неизвестно, какая именно глава будет воссоздана следующей — многие ожидают Chapter 2, но это лишь предположения</li>
+          </ul>
+        </div>
+        <div class="timeline-toggle">Подробнее <span class="arrow">▾</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="quiz">
+  <h2 class="section-title">Проверь себя!</h2>
+  <p style="text-align:center; color:#cbd5e1; margin-bottom:25px; font-size:15px;">
+    🟦 Обычные вопросы · 🧠 Сложные вопросы (помечены значком мозга)
+  </p>
+  <div class="quiz-progress" id="quizProgress">Отвечено: <strong>0</strong> / <strong>20</strong></div>
+  <div class="quiz" id="quizContainer"></div>
+  <div class="quiz-result" id="quizResult" style="display: none;"></div>
+</section>
+
+<footer>
+  <p>🎮 Сайт создан фанатами Fortnite для фанатов 🎮</p>
+  <p style="margin-top: 10px; font-size: 14px;">Fortnite является торговой маркой Epic Games</p>
+</footer>
+
+<script>
+// ===== РАСКРЫТИЕ КАРТОЧЕК =====
+function toggleCard(card) { card.classList.toggle('expanded'); }
+
+// ===== РАСКРЫТИЕ ТАЙМЛАЙНА =====
+function toggleTimeline(content) { content.classList.toggle('expanded'); }
+
+// ===== ТАБЫ =====
+function switchTab(index, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.tab-content')[index].classList.add('active');
+}
+
+// ===== SVG-МОДЕЛЬКИ СКИНОВ =====
+const skinModels = {
+  fishstick: `<svg viewBox="0 0 120 160"><rect x="35" y="90" width="50" height="65" rx="10" fill="#ff8c42"/><rect x="35" y="90" width="50" height="15" rx="5" fill="#e67e22"/><rect x="20" y="95" width="18" height="35" rx="8" fill="#ff8c42"/><rect x="82" y="95" width="18" height="35" rx="8" fill="#ff8c42"/><ellipse cx="60" cy="55" rx="40" ry="42" fill="#5dade2"/><path d="M 40 20 Q 60 -5 80 20 L 70 30 Q 60 15 50 30 Z" fill="#3498db"/><circle cx="45" cy="50" r="12" fill="white"/><circle cx="75" cy="50" r="12" fill="white"/><circle cx="45" cy="50" r="6" fill="black"/><circle cx="75" cy="50" r="6" fill="black"/><circle cx="47" cy="48" r="2" fill="white"/><circle cx="77" cy="48" r="2" fill="white"/><path d="M 50 70 Q 60 80 70 70" stroke="#2c3e50" stroke-width="3" fill="none" stroke-linecap="round"/><line x1="25" y1="55" x2="25" y2="65" stroke="#3498db" stroke-width="2"/><line x1="95" y1="55" x2="95" y2="65" stroke="#3498db" stroke-width="2"/></svg>`,
+  
+  peely: `<svg viewBox="0 0 120 160"><path d="M 60 90 Q 40 90 40 120 Q 40 150 60 150 Q 80 150 80 120 Q 80 90 60 90 Z" fill="#f1c40f"/><path d="M 50 30 Q 60 5 70 30 L 70 90 Q 60 100 50 90 Z" fill="#f4d03f"/><rect x="56" y="10" width="8" height="15" rx="3" fill="#7d6608"/><path d="M 50 30 Q 40 25 42 40 L 50 45 Z" fill="#b7950b"/><path d="M 70 30 Q 80 25 78 40 L 70 45 Z" fill="#b7950b"/><circle cx="56" cy="55" r="7" fill="white"/><circle cx="70" cy="55" r="7" fill="white"/><circle cx="56" cy="55" r="4" fill="black"/><circle cx="70" cy="55" r="4" fill="black"/><path d="M 54 72 Q 63 82 72 72" stroke="#7d6608" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="45" cy="68" r="5" fill="#e67e22" opacity="0.5"/><circle cx="81" cy="68" r="5" fill="#e67e22" opacity="0.5"/></svg>`,
+  
+  midas: `<svg viewBox="0 0 120 160"><rect x="35" y="95" width="50" height="60" rx="10" fill="#f39c12"/><rect x="35" y="95" width="50" height="15" rx="5" fill="#e67e22"/><rect x="18" y="100" width="18" height="35" rx="8" fill="#f39c12"/><rect x="84" y="100" width="18" height="35" rx="8" fill="#f39c12"/><circle cx="60" cy="55" r="38" fill="#f4c542"/><path d="M 35 25 L 45 40 L 55 25 L 65 40 L 75 25 L 85 40 L 80 50 L 40 50 Z" fill="#f39c12" stroke="#b8860b" stroke-width="2"/><circle cx="45" cy="38" r="3" fill="#e74c3c"/><circle cx="60" cy="33" r="3" fill="#e74c3c"/><circle cx="75" cy="38" r="3" fill="#e74c3c"/><circle cx="48" cy="60" r="6" fill="white"/><circle cx="72" cy="60" r="6" fill="white"/><circle cx="48" cy="60" r="3" fill="#e67e22"/><circle cx="72" cy="60" r="3" fill="#e67e22"/><path d="M 48 75 Q 60 85 72 75" stroke="#b8860b" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M 45 78 Q 60 95 75 78 Q 70 95 60 95 Q 50 95 45 78 Z" fill="#f39c12"/></svg>`,
+  
+  cuddle_team_leader: `<svg viewBox="0 0 120 160"><rect x="35" y="95" width="50" height="60" rx="10" fill="#ff6b9d"/><rect x="20" y="100" width="18" height="35" rx="8" fill="#ff6b9d"/><rect x="82" y="100" width="18" height="35" rx="8" fill="#ff6b9d"/><circle cx="32" cy="25" r="15" fill="#ff6b9d"/><circle cx="88" cy="25" r="15" fill="#ff6b9d"/><circle cx="32" cy="25" r="8" fill="#ffb3d1"/><circle cx="88" cy="25" r="8" fill="#ffb3d1"/><circle cx="60" cy="55" r="38" fill="#ff6b9d"/><ellipse cx="60" cy="65" rx="20" ry="15" fill="#ffb3d1"/><circle cx="45" cy="50" r="6" fill="black"/><circle cx="75" cy="50" r="6" fill="black"/><circle cx="47" cy="48" r="2" fill="white"/><circle cx="77" cy="48" r="2" fill="white"/><ellipse cx="60" cy="60" rx="6" ry="4" fill="#2c3e50"/><path d="M 52 68 Q 60 78 68 68" stroke="#2c3e50" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M 55 115 Q 52 108 48 112 Q 44 116 55 125 Q 66 116 62 112 Q 58 108 55 115 Z" fill="white"/></svg>`,
+  
+  batman_zero: `<svg viewBox="0 0 120 160"><rect x="35" y="95" width="50" height="60" rx="10" fill="#34495e"/><rect x="20" y="100" width="18" height="35" rx="8" fill="#34495e"/><rect x="82" y="100" width="18" height="35" rx="8" fill="#34495e"/><path d="M 35 95 Q 15 130 25 160 L 95 160 Q 105 130 85 95 Z" fill="#1a252f"/><path d="M 35 35 L 40 10 L 50 30 Z" fill="#1a252f"/><path d="M 85 35 L 80 10 L 70 30 Z" fill="#1a252f"/><circle cx="60" cy="55" r="35" fill="#2c3e50"/><path d="M 35 50 L 45 45 L 55 50 L 60 48 L 65 50 L 75 45 L 85 50 L 85 65 L 35 65 Z" fill="#1a252f"/><path d="M 45 55 L 53 55 L 50 60 Z" fill="white"/><path d="M 75 55 L 67 55 L 70 60 Z" fill="white"/><line x1="50" y1="75" x2="70" y2="75" stroke="#1a252f" stroke-width="3"/><path d="M 60 105 Q 50 100 50 110 Q 50 118 60 125 Q 70 118 70 110 Q 70 100 60 105 Z" fill="#f1c40f"/></svg>`,
+  
+  olivia_rodrigo: `<svg viewBox="0 0 120 160"><path d="M 25 40 Q 25 15 60 10 Q 95 15 95 40 L 95 90 Q 90 95 85 90 L 85 45 Q 80 25 60 25 Q 40 25 35 45 L 35 90 Q 30 95 25 90 Z" fill="#5d4037"/><rect x="38" y="95" width="44" height="55" rx="10" fill="#ecf0f1"/><rect x="22" y="100" width="18" height="35" rx="8" fill="#ecf0f1"/><rect x="80" y="100" width="18" height="35" rx="8" fill="#ecf0f1"/><circle cx="60" cy="55" r="32" fill="#f5cba7"/><path d="M 28 55 Q 28 20 60 18 Q 92 20 92 55 Q 85 30 75 28 Q 65 32 60 28 Q 55 32 45 28 Q 35 30 28 55 Z" fill="#5d4037"/><ellipse cx="48" cy="58" rx="5" ry="4" fill="white"/><ellipse cx="72" cy="58" rx="5" ry="4" fill="white"/><circle cx="48" cy="58" r="2.5" fill="#2c3e50"/><circle cx="72" cy="58" r="2.5" fill="#2c3e50"/><path d="M 42 50 Q 48 47 53 50" stroke="#3e2723" stroke-width="2" fill="none"/><path d="M 67 50 Q 72 47 78 50" stroke="#3e2723" stroke-width="2" fill="none"/><path d="M 54 72 Q 60 75 66 72" stroke="#c0392b" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="95" y="120" width="6" height="30" fill="#7f8c8d"/><circle cx="98" cy="115" r="8" fill="#95a5a6"/><circle cx="98" cy="115" r="5" fill="#7f8c8d"/></svg>`,
+  
+  luffy: `<svg viewBox="0 0 120 160"><rect x="35" y="95" width="50" height="60" rx="10" fill="#e74c3c"/><rect x="20" y="100" width="18" height="35" rx="8" fill="#e74c3c"/><rect x="82" y="100" width="18" height="35" rx="8" fill="#e74c3c"/><rect x="42" y="115" width="36" height="30" rx="5" fill="#f5cba7"/><path d="M 55 125 L 65 125 M 60 120 L 60 130" stroke="#c0392b" stroke-width="2"/><circle cx="60" cy="55" r="32" fill="#f5cba7"/><path d="M 28 50 Q 25 30 40 25 Q 45 15 60 20 Q 75 15 80 25 Q 95 30 92 50 Q 88 40 80 42 Q 75 35 65 40 Q 60 35 55 40 Q 45 35 40 42 Q 32 40 28 50 Z" fill="#1a1a1a"/><circle cx="48" cy="55" r="5" fill="black"/><circle cx="72" cy="55" r="5" fill="black"/><circle cx="50" cy="53" r="2" fill="white"/><circle cx="74" cy="53" r="2" fill="white"/><path d="M 45 72 Q 60 88 75 72" stroke="#2c3e50" stroke-width="3" fill="white" stroke-linejoin="round"/><path d="M 42 62 L 46 66" stroke="#c0392b" stroke-width="2"/><ellipse cx="60" cy="20" rx="45" ry="10" fill="#f4d03f"/><path d="M 30 20 Q 35 -5 60 -5 Q 85 -5 90 20 Z" fill="#f4d03f"/><rect x="35" y="17" width="50" height="5" fill="#c0392b"/></svg>`,
+  
+  freddy: `<svg viewBox="0 0 120 160"><rect x="35" y="95" width="50" height="60" rx="10" fill="#8d6e63"/><rect x="20" y="100" width="18" height="35" rx="8" fill="#8d6e63"/><rect x="82" y="100" width="18" height="35" rx="8" fill="#8d6e63"/><circle cx="32" cy="25" r="14" fill="#8d6e63"/><circle cx="88" cy="25" r="14" fill="#8d6e63"/><circle cx="32" cy="25" r="7" fill="#d7ccc8"/><circle cx="88" cy="25" r="7" fill="#d7ccc8"/><circle cx="60" cy="55" r="36" fill="#8d6e63"/><ellipse cx="60" cy="68" rx="22" ry="16" fill="#d7ccc8"/><circle cx="45" cy="50" r="7" fill="white"/><circle cx="75" cy="50" r="7" fill="white"/><circle cx="45" cy="50" r="4" fill="black"/><circle cx="75" cy="50" r="4" fill="black"/><circle cx="47" cy="48" r="1.5" fill="white"/><circle cx="77" cy="48" r="1.5" fill="white"/><ellipse cx="60" cy="63" rx="5" ry="3" fill="black"/><rect x="48" y="72" width="24" height="8" rx="2" fill="black"/><rect x="50" y="72" width="4" height="8" fill="white"/><rect x="56" y="72" width="4" height="8" fill="white"/><rect x="62" y="72" width="4" height="8" fill="white"/><rect x="40" y="8" width="40" height="6" fill="black"/><rect x="48" y="0" width="24" height="8" fill="black"/><path d="M 60 100 L 50 95 L 50 105 Z" fill="#c0392b"/><path d="M 60 100 L 70 95 L 70 105 Z" fill="#c0392b"/><circle cx="60" cy="100" r="3" fill="#e74c3c"/></svg>`,
+  
+  mandalorian: `<svg viewBox="0 0 120 160"><rect x="35" y="95" width="50" height="60" rx="10" fill="#7f8c8d"/><rect x="35" y="95" width="50" height="10" fill="#5d6d7e"/><rect x="45" y="105" width="30" height="20" rx="3" fill="#ecf0f1"/><rect x="20" y="100" width="18" height="35" rx="8" fill="#7f8c8d"/><rect x="82" y="100" width="18" height="35" rx="8" fill="#7f8c8d"/><path d="M 30 55 Q 30 20 60 15 Q 90 20 90 55 L 90 75 Q 60 85 30 75 Z" fill="#bdc3c7"/><path d="M 35 55 L 85 55 L 85 62 L 65 62 L 65 75 L 55 75 L 55 62 L 35 62 Z" fill="#1a252f"/><path d="M 40 35 Q 50 25 65 25" stroke="white" stroke-width="2" fill="none" opacity="0.5"/><rect x="35" y="125" width="50" height="6" fill="#2c3e50"/><rect x="55" y="122" width="10" height="12" fill="#f1c40f"/></svg>`,
+  
+  drake: `<svg viewBox="0 0 120 160"><rect x="35" y="95" width="50" height="60" rx="10" fill="#2c3e50"/><rect x="20" y="100" width="18" height="35" rx="8" fill="#2c3e50"/><rect x="82" y="100" width="18" height="35" rx="8" fill="#2c3e50"/><circle cx="60" cy="55" r="32" fill="#8d6e63"/><path d="M 28 50 Q 28 20 60 18 Q 92 20 92 50 Q 85 35 60 35 Q 35 35 28 50 Z" fill="#1a1a1a"/><path d="M 28 50 Q 20 55 25 60 L 60 55 Z" fill="#1a1a1a"/><path d="M 92 50 Q 100 55 95 60 L 60 55 Z" fill="#1a1a1a"/><circle cx="48" cy="58" r="5" fill="black"/><circle cx="72" cy="58" r="5" fill="black"/><circle cx="50" cy="56" r="1.5" fill="white"/><circle cx="74" cy="56" r="1.5" fill="white"/><path d="M 45 65 Q 60 80 75 65 Q 70 88 60 88 Q 50 88 45 65 Z" fill="#1a1a1a"/><path d="M 52 72 Q 60 77 68 72" stroke="#2c3e50" stroke-width="2" fill="none"/><path d="M 35 90 Q 30 105 45 110" stroke="#e74c3c" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M 85 90 Q 90 105 75 110" stroke="#e74c3c" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="35" cy="90" r="5" fill="#e74c3c"/><circle cx="85" cy="90" r="5" fill="#e74c3c"/></svg>`,
+  
+  miku: `<svg viewBox="0 0 120 160"><ellipse cx="25" cy="90" rx="15" ry="45" fill="#1abc9c"/><ellipse cx="95" cy="90" rx="15" ry="45" fill="#1abc9c"/><rect x="38" y="95" width="44" height="55" rx="10" fill="#ecf0f1"/><rect x="20" y="100" width="20" height="25" rx="8" fill="#1abc9c"/><rect x="80" y="100" width="20" height="25" rx="8" fill="#1abc9c"/><path d="M 55 100 L 60 115 L 65 100 L 60 95 Z" fill="#1abc9c"/><circle cx="60" cy="55" r="32" fill="#f5cba7"/><path d="M 28 50 Q 30 15 60 12 Q 90 15 92 50 Q 85 30 75 28 Q 65 32 60 28 Q 55 32 45 28 Q 35 30 28 50 Z" fill="#1abc9c"/><ellipse cx="28" cy="30" rx="8" ry="12" fill="#16a085"/><ellipse cx="92" cy="30" rx="8" ry="12" fill="#16a085"/><ellipse cx="48" cy="58" rx="6" ry="5" fill="white"/><ellipse cx="72" cy="58" rx="6" ry="5" fill="white"/><circle cx="48" cy="58" r="3.5" fill="#16a085"/><circle cx="72" cy="58" r="3.5" fill="#16a085"/><circle cx="49" cy="57" r="1" fill="white"/><circle cx="73" cy="57" r="1" fill="white"/><path d="M 55 74 Q 60 78 65 74" stroke="#c0392b" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M 32 55 Q 30 40 45 35" stroke="#2c3e50" stroke-width="3" fill="none"/><circle cx="32" cy="55" r="4" fill="#2c3e50"/></svg>`,
+  
+  nick_eh_30: `<svg viewBox="0 0 120 160"><rect x="35" y="95" width="50" height="60" rx="10" fill="#3498db"/><rect x="20" y="100" width="18" height="35" rx="8" fill="#3498db"/><rect x="82" y="100" width="18" height="35" rx="8" fill="#3498db"/><circle cx="60" cy="55" r="32" fill="#f5cba7"/><path d="M 28 50 Q 28 20 60 18 Q 92 20 92 50 Q 85 35 60 35 Q 35 35 28 50 Z" fill="#3e2723"/><path d="M 28 45 Q 28 20 60 18 Q 92 20 92 45 Q 90 35 60 32 Q 30 35 28 45 Z" fill="#1abc9c"/><path d="M 88 42 L 105 48 L 95 52 L 88 48 Z" fill="#16a085"/><path d="M 25 55 Q 20 40 35 30" stroke="#2c3e50" stroke-width="4" fill="none"/><path d="M 95 55 Q 100 40 85 30" stroke="#2c3e50" stroke-width="4" fill="none"/><rect x="22" y="52" width="10" height="15" rx="4" fill="#2c3e50"/><rect x="88" y="52" width="10" height="15" rx="4" fill="#2c3e50"/><circle cx="48" cy="60" r="5" fill="black"/><circle cx="72" cy="60" r="5" fill="black"/><circle cx="50" cy="58" r="1.5" fill="white"/><circle cx="74" cy="58" r="1.5" fill="white"/><path d="M 48 72 Q 60 84 72 72" stroke="#2c3e50" stroke-width="3" fill="white"/></svg>`,
+  
+  scott_pilgrim: `<svg viewBox="0 0 120 160"><rect x="35" y="95" width="50" height="60" rx="10" fill="#27ae60"/><rect x="20" y="100" width="18" height="35" rx="8" fill="#27ae60"/><rect x="82" y="100" width="18" height="35" rx="8" fill="#27ae60"/><circle cx="60" cy="55" r="32" fill="#f5cba7"/><path d="M 28 50 Q 28 15 60 12 Q 92 15 92 50 Q 88 30 80 28 Q 75 22 65 28 Q 60 22 55 28 Q 45 22 40 28 Q 32 30 28 50 Z" fill="#c0392b"/><circle cx="48" cy="58" r="5" fill="black"/><circle cx="72" cy="58" r="5" fill="black"/><circle cx="50" cy="56" r="1.5" fill="white"/><circle cx="74" cy="56" r="1.5" fill="white"/><path d="M 48 72 Q 60 82 72 72" stroke="#2c3e50" stroke-width="3" fill="white"/><rect x="100" y="90" width="8" height="60" fill="#5d4037"/><ellipse cx="104" cy="85" rx="12" ry="15" fill="#2c3e50"/><circle cx="104" cy="85" r="4" fill="#f1c40f"/></svg>`,
+  
+  surf_witch: `<svg viewBox="0 0 120 160"><ellipse cx="60" cy="140" rx="55" ry="10" fill="#3498db"/><ellipse cx="60" cy="140" rx="50" ry="7" fill="#5dade2"/><rect x="38" y="95" width="44" height="55" rx="10" fill="#f39c12"/><rect x="22" y="100" width="18" height="35" rx="8" fill="#f5cba7"/><rect x="80" y="100" width="18" height="35" rx="8" fill="#f5cba7"/><circle cx="60" cy="55" r="32" fill="#f5cba7"/><path d="M 28 55 Q 28 20 60 18 Q 92 20 92 55 Q 88 40 78 38 Q 70 42 60 38 Q 50 42 42 38 Q 32 40 28 55 Z" fill="#e67e22"/><ellipse cx="60" cy="28" rx="40" ry="8" fill="#2c3e50"/><path d="M 35 28 L 45 5 L 60 0 L 75 5 L 85 28 Z" fill="#34495e"/><path d="M 48 28 L 55 8 L 60 5 L 65 8 L 72 28 Z" fill="#f39c12"/><circle cx="48" cy="60" r="5" fill="black"/><circle cx="72" cy="60" r="5" fill="black"/><circle cx="50" cy="58" r="1.5" fill="white"/><circle cx="74" cy="58" r="1.5" fill="white"/><path d="M 52 72 Q 60 78 68 72" stroke="#c0392b" stroke-width="2" fill="none"/></svg>`,
+  
+  renegade_raider: `<svg viewBox="0 0 120 160"><rect x="35" y="95" width="50" height="60" rx="10" fill="#7d6608"/><circle cx="45" cy="110" r="6" fill="#5d4037"/><circle cx="70" cy="120" r="7" fill="#3e2723"/><circle cx="55" cy="135" r="5" fill="#5d4037"/><rect x="20" y="100" width="18" height="35" rx="8" fill="#7d6608"/><rect x="82" y="100" width="18" height="35" rx="8" fill="#7d6608"/><path d="M 30 55 Q 30 20 60 15 Q 90 20 90 55 L 90 75 Q 60 85 30 75 Z" fill="#7d6608"/><ellipse cx="48" cy="55" rx="12" ry="9" fill="#1a252f"/><ellipse cx="72" cy="55" rx="12" ry="9" fill="#1a252f"/><ellipse cx="48" cy="55" rx="10" ry="7" fill="#34495e"/><ellipse cx="72" cy="55" rx="10" ry="7" fill="#34495e"/><circle cx="48" cy="55" r="3" fill="#5dade2"/><circle cx="72" cy="55" r="3" fill="#5dade2"/><path d="M 35 70 Q 60 95 85 70 Q 75 85 60 85 Q 45 85 35 70 Z" fill="#3e2723"/></svg>`,
+  
+  star_strike: `<svg viewBox="0 0 120 160"><circle cx="20" cy="40" r="2" fill="white" opacity="0.7"/><circle cx="100" cy="30" r="2" fill="white" opacity="0.7"/><circle cx="15" cy="90" r="1.5" fill="white" opacity="0.6"/><circle cx="105" cy="80" r="1.5" fill="white" opacity="0.6"/><rect x="35" y="95" width="50" height="60" rx="10" fill="#8e44ad"/><circle cx="45" cy="110" r="3" fill="#f1c40f"/><circle cx="70" cy="120" r="3" fill="#f1c40f"/><circle cx="55" cy="135" r="3" fill="#f1c40f"/><rect x="20" y="100" width="18" height="35" rx="8" fill="#8e44ad"/><rect x="82" y="100" width="18" height="35" rx="8" fill="#8e44ad"/><circle cx="60" cy="55" r="32" fill="#f5cba7"/><path d="M 35 30 L 45 15 L 55 25 L 60 10 L 65 25 L 75 15 L 85 30 Z" fill="#f1c40f"/><circle cx="60" cy="10" r="4" fill="#f39c12"/><circle cx="48" cy="58" r="5" fill="black"/><circle cx="72" cy="58" r="5" fill="black"/><circle cx="50" cy="56" r="1.5" fill="white"/><circle cx="74" cy="56" r="1.5" fill="white"/><path d="M 50 72 Q 60 82 70 72" stroke="#c0392b" stroke-width="3" fill="none" stroke-linecap="round"/><text x="33" y="72" font-size="10" fill="#f1c40f">★</text><text x="78" y="72" font-size="10" fill="#f1c40f">★</text></svg>`,
+  
+  john_wick: `<svg viewBox="0 0 120 160"><rect x="35" y="95" width="50" height="60" rx="10" fill="#1a1a1a"/><rect x="52" y="95" width="16" height="40" fill="#ecf0f1"/><path d="M 55 100 L 60 120 L 65 100 Z" fill="#1a1a1a"/><rect x="20" y="100" width="18" height="35" rx="8" fill="#1a1a1a"/><rect x="82" y="100" width="18" height="35" rx="8" fill="#1a1a1a"/><circle cx="60" cy="55" r="32" fill="#f5cba7"/><path d="M 25 55 Q 25 15 60 10 Q 95 15 95 55 L 95 90 Q 90 95 85 90 L 85 45 Q 80 25 60 25 Q 40 25 35 45 L 35 90 Q 30 95 25 90 Z" fill="#1a1a1a"/><path d="M 40 68 Q 60 95 80 68 Q 78 88 60 90 Q 42 88 40 68 Z" fill="#1a1a1a"/><circle cx="48" cy="55" r="5" fill="black"/><circle cx="72" cy="55" r="5" fill="black"/><circle cx="50" cy="53" r="1.5" fill="white"/><circle cx="74" cy="53" r="1.5" fill="white"/><path d="M 52 72 Q 60 76 68 72" stroke="#2c3e50" stroke-width="2" fill="none"/><rect x="100" y="110" width="15" height="6" rx="1" fill="#2c3e50"/><rect x="103" y="116" width="5" height="10" fill="#2c3e50"/></svg>`,
+  
+  chomp_sr: `<svg viewBox="0 0 120 160"><rect x="35" y="95" width="50" height="60" rx="10" fill="#3498db"/><path d="M 60 95 L 55 70 L 60 65 L 65 70 Z" fill="#5dade2"/><rect x="20" y="100" width="18" height="35" rx="8" fill="#3498db"/><rect x="82" y="100" width="18" height="35" rx="8" fill="#3498db"/><ellipse cx="60" cy="55" rx="40" ry="38" fill="#5dade2"/><ellipse cx="60" cy="70" rx="25" ry="18" fill="#ecf0f1"/><circle cx="45" cy="45" r="8" fill="white"/><circle cx="75" cy="45" r="8" fill="white"/><circle cx="45" cy="45" r="4" fill="black"/><circle cx="75" cy="45" r="4" fill="black"/><circle cx="47" cy="43" r="1.5" fill="white"/><circle cx="77" cy="43" r="1.5" fill="white"/><path d="M 40 60 L 45 65 L 50 60 L 55 65 L 60 60 L 65 65 L 70 60 L 75 65 L 80 60 Z" fill="white" stroke="#2c3e50" stroke-width="1"/><path d="M 35 58 Q 60 72 85 58" stroke="#2c3e50" stroke-width="2" fill="none"/><line x1="22" y1="55" x2="22" y2="65" stroke="#3498db" stroke-width="2"/><line x1="98" y1="55" x2="98" y2="65" stroke="#3498db" stroke-width="2"/></svg>`,
+  
+  infinite_skin: `<svg viewBox="0 0 120 160"><defs><radialGradient id="infGlow1"><stop offset="0%" stop-color="#ec4899"/><stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient><linearGradient id="infBody1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ec4899"/><stop offset="50%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient><linearGradient id="infFace1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#a855f7"/><stop offset="100%" stop-color="#ec4899"/></linearGradient></defs><circle cx="60" cy="80" r="55" fill="url(#infGlow1)" opacity="0.3"/><rect x="35" y="95" width="50" height="60" rx="10" fill="url(#infBody1)"/><rect x="20" y="100" width="18" height="35" rx="8" fill="#ec4899"/><rect x="82" y="100" width="18" height="35" rx="8" fill="#06b6d4"/><circle cx="60" cy="55" r="32" fill="url(#infFace1)"/><circle cx="48" cy="55" r="7" fill="white"/><circle cx="72" cy="55" r="7" fill="white"/><circle cx="48" cy="55" r="4" fill="#ec4899"/><circle cx="72" cy="55" r="4" fill="#ec4899"/><path d="M 48 72 Q 60 84 72 72" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/><text x="15" y="35" font-size="14" fill="#f1c40f">✦</text><text x="90" y="30" font-size="12" fill="#f1c40f">✦</text><text x="10" y="120" font-size="10" fill="#f1c40f">✦</text><text x="100" y="130" font-size="10" fill="#f1c40f">✦</text></svg>`,
+  
+  mythic_skin: `<svg viewBox="0 0 120 160"><rect x="35" y="95" width="50" height="60" rx="10" fill="#c0392b"/><rect x="20" y="100" width="18" height="35" rx="8" fill="#c0392b"/><rect x="82" y="100" width="18" height="35" rx="8" fill="#c0392b"/><path d="M 35 30 Q 25 10 30 0 Q 40 15 45 28 Z" fill="#f39c12"/><path d="M 85 30 Q 95 10 90 0 Q 80 15 75 28 Z" fill="#f39c12"/><circle cx="60" cy="55" r="32" fill="#e74c3c"/><circle cx="48" cy="55" r="6" fill="white"/><circle cx="72" cy="55" r="6" fill="white"/><circle cx="48" cy="55" r="3" fill="#f39c12"/><circle cx="72" cy="55" r="3" fill="#f39c12"/><path d="M 50 72 L 53 82 L 56 72" fill="white"/><path d="M 64 72 L 67 82 L 70 72" fill="white"/><path d="M 50 70 Q 60 78 70 70" stroke="#2c3e50" stroke-width="2" fill="none"/><path d="M 60 10 L 55 25 L 60 25 L 58 40" stroke="#f1c40f" stroke-width="3" fill="none"/></svg>`
+};
+
+function getSkinModel(id) {
+  return skinModels[id] || `<svg viewBox="0 0 120 160"><circle cx="60" cy="80" r="40" fill="#94a3b8"/></svg>`;
+}
+
+// ===== СИМУЛЯТОР СУНДУКА =====
+const chestLoot = [
+  { rarity: 'common', icon: '🩹', name: 'Bandage x5', vbucks: 0 },
+  { rarity: 'common', icon: '🪵', name: 'Дерево x30', vbucks: 0 },
+  { rarity: 'common', icon: '🧴', name: 'Small Shield', vbucks: 0 },
+  { rarity: 'common', icon: '💊', name: 'Med Kit', vbucks: 0 },
+  { rarity: 'common', icon: '⭐', name: '100 XP', vbucks: 0 },
+  { rarity: 'rare', model: 'fishstick', name: 'Скин Fishstick', vbucks: 0 },
+  { rarity: 'rare', icon: '💃', name: 'Эмоция "Floss"', vbucks: 0 },
+  { rarity: 'rare', icon: '💎', name: '800 V-Bucks', vbucks: 800 },
+  { rarity: 'rare', icon: '🪂', name: 'Глайдер "Classic"', vbucks: 0 },
+  { rarity: 'rare', icon: '⛏️', name: 'Кирка "Pick Squeak"', vbucks: 0 },
+  { rarity: 'epic', model: 'midas', name: 'Скин Midas', vbucks: 0 },
+  { rarity: 'epic', icon: '💃', name: 'Эмоция "Best Mates"', vbucks: 0 },
+  { rarity: 'epic', icon: '💎', name: '1500 V-Bucks', vbucks: 1500 },
+  { rarity: 'epic', icon: '🪂', name: 'Глайдер "Mothmando"', vbucks: 0 },
+  { rarity: 'epic', icon: '⛏️', name: 'Кирка "Reaper"', vbucks: 0 },
+  { rarity: 'legendary', model: 'peely', name: 'Скин Peely', vbucks: 0 },
+  { rarity: 'legendary', icon: '💎', name: '2000 V-Bucks', vbucks: 2000 },
+  { rarity: 'legendary', icon: '🪂', name: 'Глайдер "Starry Night"', vbucks: 0 },
+  { rarity: 'legendary', icon: '⛏️', name: 'Кирка "Leviathan Axe"', vbucks: 0 },
+  { rarity: 'legendary', model: 'renegade_raider', name: 'Скин Renegade Raider', vbucks: 0 },
+  { rarity: 'mythic', model: 'mythic_skin', name: 'Мифический скин', vbucks: 0 },
+  { rarity: 'mythic', icon: '💎', name: '2800 V-Bucks', vbucks: 2800 },
+  { rarity: 'mythic', icon: '🔥', name: 'Мифический предмет', vbucks: 0 },
+  { rarity: 'infinite', model: 'infinite_skin', name: 'Infinite Skin', vbucks: 0 },
+  { rarity: 'infinite', icon: '💎', name: '5000 V-Bucks', vbucks: 5000 },
+  { rarity: 'infinite', icon: '💫', name: 'Infinite Weapon', vbucks: 0 }
+];
+
+const rarityWeights = { common: 40, rare: 25, epic: 18, legendary: 10, mythic: 5, infinite: 2 };
+const rarityNames = { common: 'COMMON', rare: 'RARE', epic: 'EPIC', legendary: 'LEGENDARY', mythic: 'MYTHIC', infinite: 'INFINITE' };
+const rarityRank = { common: 1, rare: 2, epic: 3, legendary: 4, mythic: 5, infinite: 6 };
+const rarityColors = { common: '#94a3b8', rare: '#3b82f6', epic: '#a855f7', legendary: '#f59e0b', mythic: '#ef4444', infinite: '#ec4899' };
+
+let chestTotal = 0;
+let chestVBucksTotal = 0;
+let bestDropRank = 0;
+let isOpening = false;
+
+function pickRandomItem() {
+  const roll = Math.random() * 100;
+  let cumulative = 0;
+  let chosenRarity = 'common';
+  for (const [rarity, weight] of Object.entries(rarityWeights)) {
+    cumulative += weight;
+    if (roll < cumulative) { chosenRarity = rarity; break; }
+  }
+  const pool = chestLoot.filter(item => item.rarity === chosenRarity);
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function openChest() {
+  if (isOpening) return;
+  isOpening = true;
+  const btn = document.getElementById('chestBtn');
+  const result = document.getElementById('chestResult');
+  btn.classList.add('opening');
+  setTimeout(() => btn.classList.remove('opening'), 500);
+  result.innerHTML = '<div class="chest-opening-text">✨ Открывается... ✨</div>';
+  setTimeout(() => {
+    const item = pickRandomItem();
+    chestTotal++;
+    chestVBucksTotal += item.vbucks;
+    if (rarityRank[item.rarity] > bestDropRank) {
+      bestDropRank = rarityRank[item.rarity];
+      const bestEl = document.getElementById('bestDrop');
+      bestEl.textContent = rarityNames[item.rarity];
+      bestEl.style.color = rarityColors[item.rarity];
+    }
+    document.getElementById('chestCount').textContent = chestTotal;
+    document.getElementById('chestVBucks').textContent = chestVBucksTotal.toLocaleString();
+    const iconHtml = item.model 
+      ? getSkinModel(item.model) 
+      : `<span style="font-size:64px;">${item.icon}</span>`;
+    result.innerHTML = `
+      <div class="chest-item" data-rarity="${item.rarity}">
+        <div class="chest-item-icon">${iconHtml}</div>
+        <div class="chest-item-name">${item.name}</div>
+        <div class="chest-item-rarity">${rarityNames[item.rarity]}</div>
+      </div>
+    `;
+    isOpening = false;
+  }, 700);
+}
+
+// ===== МАГАЗИН =====
+const shopSkins = [
+  { id: 'fishstick', name: 'Fishstick', type: 'Outfit', price: 1200, rarity: 'rare', desc: 'Классический рыбный скин, который стал мемом. Доступен только в магазине за V-Bucks.', note: 'Только магазин' },
+  { id: 'surf_witch', name: 'Surf Witch', type: 'Outfit', price: 1200, rarity: 'rare', desc: 'Летний скин ведьмы-сёрфера. Продаётся только за V-Bucks в магазине предметов.', note: 'Только магазин' },
+  { id: 'renegade_raider', name: 'Renegade Raider', type: 'Outfit', price: 1200, rarity: 'rare', desc: 'Легендарный скин из первого сезона. Больше не возвращается в магазин, но изначально был доступен только за V-Bucks.', note: 'Редкий гость магазина' },
+  { id: 'star_strike', name: 'Star Strike', type: 'Outfit', price: 800, rarity: 'rare', desc: 'Звёздный скин. Покупается только за V-Bucks.', note: 'Только магазин' },
+  { id: 'midas', name: 'Midas', type: 'Outfit', price: 1500, rarity: 'epic', desc: 'Золотой король. Всё, к чему прикасается — превращается в золото. Только магазин за V-Bucks.', note: 'Только магазин' },
+  { id: 'john_wick', name: 'John Wick (Pen & Ink)', type: 'Outfit', price: 800, rarity: 'epic', desc: 'Стиль комиксов. Доступен только в магазине за V-Bucks.', note: 'Только магазин' },
+  { id: 'batman_zero', name: 'Batman Zero', type: 'Outfit', price: 1500, rarity: 'epic', desc: 'Бэтмен из Эпицентра. Коллаборация DC, доступна только за V-Bucks.', note: 'Только магазин' },
+  { id: 'cuddle_team_leader', name: 'Cuddle Team Leader', type: 'Outfit', price: 2000, rarity: 'legendary', desc: 'Розовый медведь — один из самых узнаваемых скинов Fortnite. Только магазин.', note: 'Только магазин' },
+  { id: 'peely', name: 'Peely', type: 'Outfit', price: 2000, rarity: 'legendary', desc: 'Говорящий банан. Культовый скин, доступный только за V-Bucks.', note: 'Только магазин' },
+  { id: 'chomp_sr', name: 'Chomp Sr.', type: 'Outfit', price: 2000, rarity: 'legendary', desc: 'Акула-пожиратель. Летний скин, продаётся только за V-Bucks.', note: 'Только магазин' },
+  { id: 'olivia_rodrigo', name: 'Olivia Rodrigo', type: 'Outfit', price: 1500, rarity: 'legendary', desc: 'Поп-звезда. Есть два скина, оба доступны только через магазин за V-Bucks — не входят ни в один Battle Pass.', note: 'Только магазин' },
+  { id: 'luffy', name: 'Monkey D. Luffy', type: 'Outfit', price: 1500, rarity: 'legendary', desc: 'Коллаборация One Piece. Луффи продаётся только в магазине за V-Bucks, не требует прохождения Battle Pass.', note: 'Только магазин' },
+  { id: 'freddy', name: 'Freddy Fazbear', type: 'Outfit', price: 1500, rarity: 'legendary', desc: 'FNAF коллаборация. Скин продаётся только за V-Bucks в магазине.', note: 'Только магазин' },
+  { id: 'mandalorian', name: 'The Mandalorian (Pen & Ink)', type: 'Outfit', price: 1500, rarity: 'legendary', desc: 'Мандалорец в стиле комиксов. Только магазин за V-Bucks.', note: 'Только магазин' },
+  { id: 'drake', name: 'Drake', type: 'Outfit', price: 1500, rarity: 'icon', desc: 'Коллаборация с Drake. Скин продаётся только в магазине за V-Bucks.', note: 'Только магазин' },
+  { id: 'miku', name: 'Hatsune Miku', type: 'Outfit', price: 1500, rarity: 'icon', desc: 'Виртуальная поп-звезда. Доступна только за V-Bucks в магазине.', note: 'Только магазин' },
+  { id: 'nick_eh_30', name: 'Nick Eh 30', type: 'Outfit', price: 800, rarity: 'icon', desc: 'Скин популярного стримера. Только магазин за V-Bucks.', note: 'Только магазин' },
+  { id: 'scott_pilgrim', name: 'Scott Pilgrim', type: 'Outfit', price: 1500, rarity: 'icon', desc: 'Скотт Пилигрим. Коллаборация, доступная только за V-Bucks.', note: 'Только магазин' }
+];
+
+function renderShop(filter = 'all') {
+  const grid = document.getElementById('shopGrid');
+  const filtered = filter === 'all' ? shopSkins : shopSkins.filter(s => s.rarity === filter);
+  if (filtered.length === 0) {
+    grid.innerHTML = '<div class="shop-empty">Нет скинов в этой категории 😕</div>';
+    return;
+  }
+  grid.innerHTML = filtered.map(skin => `
+    <div class="shop-card" data-rarity="${skin.rarity}" onclick="toggleShopCard(this)">
+      <div class="shop-card-icon">${getSkinModel(skin.id)}</div>
+      <div class="shop-card-name">${skin.name}</div>
+      <div class="shop-card-type">${skin.type}</div>
+      <div class="shop-card-price">${skin.price} V-Bucks</div>
+      <div class="shop-card-rarity">${skin.rarity.toUpperCase()}</div>
+      <div class="shop-card-details">
+        <p>${skin.desc}</p>
+        <p class="shop-note">⚠️ ${skin.note}</p>
+      </div>
+      <div class="shop-toggle">Нажми для подробностей ▾</div>
+    </div>
+  `).join('');
+}
+
+function toggleShopCard(card) { card.classList.toggle('expanded'); }
+
+function filterShop(filter, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderShop(filter);
+}
+
+renderShop();
+
+// ===== ВИКТОРИНА =====
+const questions = [
+  { q: 'Сколько игроков участвует в одном матче Battle Royale?', answers: ['50', '100', '75', '150'], correct: 1, hard: false },
+  { q: 'Какая валюта используется в Fortnite?', answers: ['Кредиты', 'V-Bucks', 'Золото', 'Кристаллы'], correct: 1, hard: false },
+  { q: 'Как называется режим без строительства?', answers: ['Zero Build', 'Classic', 'Pure', 'NoBuild'], correct: 0, hard: false },
+  { q: 'Что происходит с островом во время матча?', answers: ['Он растёт', 'Ничего', 'Сжимается штормом', 'Меняется на ночь'], correct: 2, hard: false },
+  { q: 'В каком году вышла Fortnite?', answers: ['2015', '2017', '2019', '2020'], correct: 1, hard: false },
+  { q: 'Как называется автобус, с которого начинается матч?', answers: ['Party Bus', 'Battle Bus', 'Loot Bus', 'Storm Bus'], correct: 1, hard: false },
+  { q: 'Сколько HP у деревянной стены?', answers: ['100', '150', '300', '450'], correct: 1, hard: false },
+  { q: 'Какой самый высокий ранг в Ranked-режиме?', answers: ['Champion', 'Diamond', 'Unreal', 'Legend'], correct: 2, hard: false },
+  { q: 'Какой материал для строительства самый прочный?', answers: ['Дерево', 'Камень', 'Металл', 'Кирпич'], correct: 2, hard: false },
+  { q: 'Какой максимальный уровень щита у игрока?', answers: ['50', '75', '100', '150'], correct: 2, hard: false },
+  { q: 'Что ограничивает игровую зону во время матча?', answers: ['Автобус', 'Шторм', 'Стена', 'Таймер'], correct: 1, hard: false },
+  { q: 'В каком режиме игроки создают собственные карты?', answers: ['Ranked', 'Creative', 'Zero Build', 'Arena'], correct: 1, hard: false },
+  { q: 'Как назывался финальный ивент Главы 1 Fortnite?', answers: ['Zero Hour', 'The End', 'Fracture', 'Out of Time'], correct: 1, hard: true },
+  { q: 'В каком сезоне появился режим Zero Build?', answers: ['Chapter 3 Season 2', 'Chapter 2 Season 8', 'Chapter 3 Season 1', 'Chapter 4 Season 1'], correct: 0, hard: true },
+  { q: 'Сколько сезонов было в Главе 1 Fortnite?', answers: ['8', '12', '10', '15'], correct: 2, hard: true },
+  { q: 'Как называлась карта Chapter 2?', answers: ['Athena', 'Artemis', 'Apollo', 'Golden Coast'], correct: 2, hard: true },
+  { q: 'Что означает аббревиатура POI в Fortnite?', answers: ['Player of Interest', 'Power of Infinity', 'Place of Impact', 'Point of Interest'], correct: 3, hard: true },
+  { q: 'В каком году вышел первый Battle Pass?', answers: ['2018', '2019', '2017', '2016'], correct: 2, hard: true },
+  { q: 'Какой первый кроссовер-персонаж появился в Fortnite?', answers: ['Iron Man', 'Дэдпул', 'Человек-паук', 'Танос'], correct: 3, hard: true },
+  { q: 'В каком сезоне появились автомобили?', answers: ['Chapter 2 Season 1', 'Chapter 2 Season 5', 'Chapter 3 Season 1', 'Chapter 2 Season 3'], correct: 3, hard: true }
+];
+
+let score = 0;
+let answered = 0;
+
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  container.innerHTML = '';
+  questions.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'question' + (q.hard ? ' hard' : '');
+    div.innerHTML = `<h4>${i+1}. ${q.q}</h4><div class="answers">` +
+      q.answers.map((a, j) => `<div class="answer" onclick="checkAnswer(this, ${i}, ${j})">${a}</div>`).join('') + '</div>';
+    container.appendChild(div);
+  });
+  updateQuizProgress();
+}
+
+function updateQuizProgress() {
+  document.getElementById('quizProgress').innerHTML = `Отвечено: <strong>${answered}</strong> / <strong>${questions.length}</strong>`;
+}
+
+function checkAnswer(el, qIndex, aIndex) {
+  const question = questions[qIndex];
+  const answers = el.parentElement.querySelectorAll('.answer');
+  answers.forEach(a => a.classList.add('disabled'));
+  el.classList.add('correct');
+  if (aIndex === question.correct) { score++; }
+  else { answers[question.correct].classList.add('correct'); el.classList.add('wrong'); }
+  answered++;
+  updateQuizProgress();
+  if (answered === questions.length) {
+    const result = document.getElementById('quizResult');
+    result.style.display = 'block';
+    const percent = Math.round((score / questions.length) * 100);
+    let text = '';
+    if (score === questions.length) text = `🏆 Идеально! ${score}/${questions.length} (${percent}%) — ты настоящий фанат Fortnite!`;
+    else if (percent >= 80) text = `🔥 Отлично! ${score}/${questions.length} (${percent}%) — ты знаешь игру наизусть!`;
+    else if (percent >= 60) text = `👍 Неплохо! ${score}/${questions.length} (${percent}%) — хорошие знания!`;
+    else if (percent >= 40) text = `😅 ${score}/${questions.length} (${percent}%) — стоит поиграть побольше!`;
+    else text = `🤔 ${score}/${questions.length} (${percent}%) — ты точно играл в Fortnite?`;
+    result.textContent = text;
+    setTimeout(() => result.scrollIntoView({ behavior: 'smooth', block: 'center' }), 300);
+  }
+}
+
+renderQuiz();
+
+// ===== ПЛАВНЫЙ СКРОЛЛ =====
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+</body>
+</html>
